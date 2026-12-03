@@ -13,6 +13,7 @@ the space-separated pairs; for Mandarin, Cantonese and Japanese use --conv_id.
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import sys
 import time
@@ -75,6 +76,10 @@ def main(argv=None) -> None:
     print(head + ("  truth" if truth else ""))
     print("-" * (len(head) + (24 if truth else 0)))
     max_len, stride = config.get("max_len", 256), config.get("stride", 128)
+    # warm-up: the first GPU passes are slow (kernels, allocator); two short prefixes are enough
+    for _, prefix, _, _ in itertools.islice(iter_prefixes(conv, tok, max_len=max_len, stride=stride), 2):
+        ids = torch.tensor([prefix], device=device)
+        model(ids, torch.ones_like(ids))
     for w, prefix, y_sw, y_dur in iter_prefixes(conv, tok, max_len=max_len, stride=stride):
         if w >= args.max_words:
             break

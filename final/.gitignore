@@ -7,3 +7,5 @@ __pycache__/
 # Error samples quote conversations of the gated dataset; only their counts are committed (manual_audit_summary.md).
 results/error_analysis/samples_*.md
 results/error_analysis/manual_audit_model_*.md
+# Trained runs for the demo (model.pt is about 0.5 to 1 GB each)
+runs/
