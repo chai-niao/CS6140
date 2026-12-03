@@ -1,0 +1,31 @@
+group,pair,F1_mean,F1_std,runs
+"Model A (XLM-R, causal)",Arabic_eng,0.8261,0.0020,3
+"Model A (XLM-R, causal)",Can_Eng,0.6822,0.0010,3
+"Model A (XLM-R, causal)",Chinese_eng,0.8322,0.0026,3
+"Model A (XLM-R, causal)",French_eng,0.8417,0.0007,3
+"Model A (XLM-R, causal)",German_Eng,0.8039,0.0024,3
+"Model A (XLM-R, causal)",German_French,0.7848,0.0016,3
+"Model A (XLM-R, causal)",Hindi_eng,0.7100,0.0004,3
+"Model A (XLM-R, causal)",Italian_eng,0.8200,0.0002,3
+"Model A (XLM-R, causal)",Japanese_eng,0.8744,0.0009,3
+"Model A (XLM-R, causal)",Korean_eng,0.8851,0.0021,3
+"Model A (XLM-R, causal)",Malay_eng,0.7002,0.0020,3
+"Model A (XLM-R, causal)",Philippines_eng,0.6354,0.0008,3
+"Model A (XLM-R, causal)",Russian_eng,0.7978,0.0018,3
+"Model A (XLM-R, causal)",Spanish_eng,0.7933,0.0011,3
+"Model A (XLM-R, causal)",Vietnamese_eng,0.7696,0.0004,3
+Model B (Qwen2.5-0.5B),Arabic_eng,0.8465,0.0005,3
+Model B (Qwen2.5-0.5B),Can_Eng,0.7123,0.0011,3
+Model B (Qwen2.5-0.5B),Chinese_eng,0.8542,0.0016,3
+Model B (Qwen2.5-0.5B),French_eng,0.8602,0.0008,3
+Model B (Qwen2.5-0.5B),German_Eng,0.8231,0.0028,3
+Model B (Qwen2.5-0.5B),German_French,0.8087,0.0031,3
+Model B (Qwen2.5-0.5B),Hindi_eng,0.7358,0.0016,3
+Model B (Qwen2.5-0.5B),Italian_eng,0.8366,0.0008,3
+Model B (Qwen2.5-0.5B),Japanese_eng,0.8893,0.0021,3
+Model B (Qwen2.5-0.5B),Korean_eng,0.8964,0.0008,3
+Model B (Qwen2.5-0.5B),Malay_eng,0.7312,0.0015,3
+Model B (Qwen2.5-0.5B),Philippines_eng,0.6781,0.0017,3
+Model B (Qwen2.5-0.5B),Russian_eng,0.8119,0.0018,3
+Model B (Qwen2.5-0.5B),Spanish_eng,0.8232,0.0017,3
+Model B (Qwen2.5-0.5B),Vietnamese_eng,0.8003,0.0026,3

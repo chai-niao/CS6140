@@ -1,0 +1,9 @@
+# Word-level predictions carry gold labels derived from the gated SwitchLingua data, so they stay local.
+*_predictions*.csv.gz
+__pycache__/
+*.pyc
+*.pt
+.DS_Store
+# Error samples quote conversations of the gated dataset; only their counts are committed (manual_audit_summary.md).
+results/error_analysis/samples_*.md
+results/error_analysis/manual_audit_model_*.md

@@ -1,0 +1,7 @@
+pairs,after punctuation,switches,recall 1 to 2,recall 3 to 6,recall 7+
+all pairs,yes,52347,0.9112,0.9212,0.9574
+all pairs,no,33087,0.4828,0.6281,0.6064
+four weakest,yes,13734,0.8413,0.9053,0.9445
+four weakest,no,19140,0.5952,0.7128,0.6924
+other eleven,yes,38613,0.9391,0.9297,0.9611
+other eleven,no,13947,0.2746,0.5115,0.5505
