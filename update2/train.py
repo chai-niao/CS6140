@@ -90,6 +90,8 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--max_steps", type=int, default=0, help="stop after this many optimizer steps (smoke tests)")
     ap.add_argument("--save_model", type=int, default=1)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--strip_punct", type=int, default=0,
+                    help="1 = remove the punctuation at the edges of every word in all splits (punctuation ablation)")
     ap.add_argument("--tiny", action="store_true", help="random two-layer backbone with the real tokenizer (tests)")
     ap.add_argument("--run_name", default=None)
     ap.add_argument("--out_dir", default=None, help="default: runs/<run_name or model>_<timestamp>")
@@ -159,10 +161,14 @@ def main(argv=None) -> dict:
     # ------------------------------------------------------------------ data
     tok = get_tokenizer(args.model)
     pairs = args.pairs or available_pairs(args.data_dir)
-    train_convs = load_convs(args.data_dir, "train", pairs, args.max_train_convs, args.seed)
-    dev_full = load_convs(args.data_dir, "dev", pairs)
-    dev_sub = load_convs(args.data_dir, "dev", pairs, args.max_dev_convs, args.seed) if args.max_dev_convs else dev_full
-    test_convs = load_convs(args.data_dir, "test", pairs, args.max_test_convs, args.seed)
+    sp = bool(args.strip_punct)
+    train_convs = load_convs(args.data_dir, "train", pairs, args.max_train_convs, args.seed, strip_punct=sp)
+    dev_full = load_convs(args.data_dir, "dev", pairs, strip_punct=sp)
+    dev_sub = (load_convs(args.data_dir, "dev", pairs, args.max_dev_convs, args.seed, strip_punct=sp)
+               if args.max_dev_convs else dev_full)
+    test_convs = load_convs(args.data_dir, "test", pairs, args.max_test_convs, args.seed, strip_punct=sp)
+    if sp:
+        log("punctuation ablation: punctuation at the edges of every word is removed in all splits")
     n_pos, n_sw = switch_statistics(train_convs)
     log(f"{len(pairs)} pairs: {' '.join(pairs)}")
     log(f"conversations: train {len(train_convs):,}, dev {len(dev_full):,} (periodic eval on {len(dev_sub):,}), test {len(test_convs):,}; "

@@ -1,0 +1,61 @@
+{
+  "comment": "Final stage: Model B (Qwen2.5-0.5B) with seeds 1 and 2, same settings as Update 2 (seed 42). One T4, 4 x 8 accumulation. Word-level test predictions are saved for the error analysis.",
+  "streaming_check": 0,
+  "keep_checkpoints": false,
+  "runs": [
+    {
+      "name": "b_seed1",
+      "args": [
+        "--model",
+        "qwen",
+        "--epochs",
+        "2",
+        "--batch_size",
+        "4",
+        "--grad_accum",
+        "8",
+        "--data_parallel",
+        "0",
+        "--eval_every",
+        "500",
+        "--time_budget_min",
+        "150",
+        "--seed",
+        "1"
+      ],
+      "evals": [
+        [
+          "--save_predictions",
+          "1"
+        ]
+      ]
+    },
+    {
+      "name": "b_seed2",
+      "args": [
+        "--model",
+        "qwen",
+        "--epochs",
+        "2",
+        "--batch_size",
+        "4",
+        "--grad_accum",
+        "8",
+        "--data_parallel",
+        "0",
+        "--eval_every",
+        "500",
+        "--time_budget_min",
+        "150",
+        "--seed",
+        "2"
+      ],
+      "evals": [
+        [
+          "--save_predictions",
+          "1"
+        ]
+      ]
+    }
+  ]
+}

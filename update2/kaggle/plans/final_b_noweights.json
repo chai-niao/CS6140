@@ -1,0 +1,30 @@
+{
+  "comment": "Final stage: Model B on all data without class weights (lambda_duration 1, seed 42).",
+  "streaming_check": 0,
+  "keep_checkpoints": false,
+  "runs": [
+    {
+      "name": "b_noweights",
+      "args": [
+        "--model",
+        "qwen",
+        "--epochs",
+        "2",
+        "--batch_size",
+        "4",
+        "--grad_accum",
+        "8",
+        "--data_parallel",
+        "0",
+        "--eval_every",
+        "500",
+        "--time_budget_min",
+        "150",
+        "--switch_weight",
+        "none",
+        "--duration_weight",
+        "none"
+      ]
+    }
+  ]
+}

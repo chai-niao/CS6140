@@ -1,0 +1,134 @@
+{
+  "comment": "Final stage on two T4s: Model A (XLM-R + causal mask) with seeds 1 and 2, also tested without the mask; XLM-R trained without the mask (bidirectional) with seeds 1 and 2, tested with it (attention ablation, Update 1 feedback); Model A trained and tested without the punctuation at the word edges (seed 42).",
+  "streaming_check": 0,
+  "keep_checkpoints": false,
+  "runs": [
+    {
+      "name": "a_seed1",
+      "args": [
+        "--model",
+        "xlmr",
+        "--epochs",
+        "2",
+        "--batch_size",
+        "32",
+        "--eval_every",
+        "500",
+        "--time_budget_min",
+        "60",
+        "--seed",
+        "1"
+      ],
+      "evals": [
+        [
+          "--save_predictions",
+          "1"
+        ],
+        [
+          "--attention",
+          "bidirectional"
+        ]
+      ]
+    },
+    {
+      "name": "a_seed2",
+      "args": [
+        "--model",
+        "xlmr",
+        "--epochs",
+        "2",
+        "--batch_size",
+        "32",
+        "--eval_every",
+        "500",
+        "--time_budget_min",
+        "60",
+        "--seed",
+        "2"
+      ],
+      "evals": [
+        [
+          "--save_predictions",
+          "1"
+        ],
+        [
+          "--attention",
+          "bidirectional"
+        ]
+      ]
+    },
+    {
+      "name": "bidir_seed1",
+      "args": [
+        "--model",
+        "xlmr",
+        "--epochs",
+        "2",
+        "--batch_size",
+        "32",
+        "--eval_every",
+        "500",
+        "--time_budget_min",
+        "60",
+        "--attention",
+        "bidirectional",
+        "--seed",
+        "1"
+      ],
+      "evals": [
+        [
+          "--attention",
+          "causal"
+        ]
+      ]
+    },
+    {
+      "name": "bidir_seed2",
+      "args": [
+        "--model",
+        "xlmr",
+        "--epochs",
+        "2",
+        "--batch_size",
+        "32",
+        "--eval_every",
+        "500",
+        "--time_budget_min",
+        "60",
+        "--attention",
+        "bidirectional",
+        "--seed",
+        "2"
+      ],
+      "evals": [
+        [
+          "--attention",
+          "causal"
+        ]
+      ]
+    },
+    {
+      "name": "a_nopunct",
+      "args": [
+        "--model",
+        "xlmr",
+        "--epochs",
+        "2",
+        "--batch_size",
+        "32",
+        "--eval_every",
+        "500",
+        "--time_budget_min",
+        "60",
+        "--strip_punct",
+        "1"
+      ],
+      "evals": [
+        [
+          "--save_predictions",
+          "1"
+        ]
+      ]
+    }
+  ]
+}

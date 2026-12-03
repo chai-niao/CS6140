@@ -3,6 +3,7 @@
     python evaluate.py --run_dir runs/xlmr_full                    # test metrics with the dev thresholds of the run
     python evaluate.py --run_dir runs/xlmr_full --streaming_check 2   # 2 random + the longest conversation per pair
     python evaluate.py --run_dir runs/xlmr_bidir --attention causal   # a model trained without the mask, tested with it
+    python evaluate.py --run_dir runs/xlmr_full --save_predictions 1  # one row per scored word, for error_analysis.py
 
 Attention ablation: with --attention different from the attention the run was trained with, the per-pair
 thresholds are tuned again on the dev split under the new attention and then applied to the test split, and
@@ -17,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import json
 import random
 import sys
@@ -84,6 +86,29 @@ def streaming_consistency(model, convs: list[dict], tok, device, max_len: int, s
     return out
 
 
+def save_predictions(records: dict, convs: list[dict], thresholds: dict, path: Path) -> Path:
+    """One row per scored word: conv_id, word_idx (index into conv["words"]), p_switch, pred_sw (with the
+    pair's threshold), y_sw, dur_pred, y_dur. The records of a conversation come out of the windows in word
+    order; this is checked against the word-level labels before anything is written."""
+    by_conv: dict[str, list[int]] = {}
+    for i, cid in enumerate(records["conv_id"]):
+        by_conv.setdefault(cid, []).append(i)
+    with gzip.open(path, "wt", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["conv_id", "word_idx", "p_switch", "pred_sw", "y_sw", "dur_pred", "y_dur"])
+        for conv in convs:
+            idx = by_conv.get(conv["conv_id"], [])
+            words = [i for i, y in enumerate(conv["y_sw"]) if y >= 0]
+            if len(idx) != len(words) or any(int(records["y_sw"][r]) != conv["y_sw"][k] for r, k in zip(idx, words)):
+                raise RuntimeError(f"{conv['conv_id']}: predictions do not line up with the word-level labels")
+            t = thresholds.get(pair_of(conv["conv_id"]), 0.5)
+            for r, k in zip(idx, words):
+                p = float(records["p_switch"][r])
+                w.writerow([conv["conv_id"], k, f"{p:.4f}", int(p >= t), int(records["y_sw"][r]),
+                            int(records["dur_pred"][r]), int(records["y_dur"][r])])
+    return path
+
+
 def main(argv=None) -> dict:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run_dir", required=True, help="directory written by train.py (model.pt, config.json, summary.json)")
@@ -98,6 +123,8 @@ def main(argv=None) -> dict:
                     help="attention at evaluation time (encoder backbones); as_trained keeps the one of the run")
     ap.add_argument("--streaming_check", type=int, default=0,
                     help="random conversations per pair for the streaming consistency check (the longest of each pair is added)")
+    ap.add_argument("--save_predictions", type=int, default=0,
+                    help="1 = write <split>_predictions[_<attention>].csv.gz with one row per scored word (error analysis)")
     args = ap.parse_args(argv)
 
     run_dir = Path(args.run_dir)
@@ -114,12 +141,13 @@ def main(argv=None) -> dict:
     print(model.describe() + (f"  [trained with {trained_attention} attention]" if switched else ""))
 
     pairs = args.pairs or available_pairs(data_dir)
-    convs = load_convs(data_dir, args.split, pairs, args.max_convs)
+    strip_punct = bool(config.get("strip_punct", 0))  # a punctuation-ablation run is evaluated on stripped words too
+    convs = load_convs(data_dir, args.split, pairs, args.max_convs, strip_punct=strip_punct)
     max_len, stride = config.get("max_len", 128), config.get("stride", 64)
     thresholds = None
     if args.split == "test" and switched:
         # the thresholds of the run belong to the training attention: tune them again on dev under the new one
-        dev_convs = load_convs(data_dir, "dev", pairs, args.max_convs)
+        dev_convs = load_convs(data_dir, "dev", pairs, args.max_convs, strip_punct=strip_punct)
         thresholds = evaluate_convs(model, dev_convs, tok, device, amp_dtype, batch_size=args.batch_size,
                                     max_len=max_len, stride=stride)["thresholds"]
     elif args.split == "test" and (run_dir / "summary.json").exists():
@@ -127,6 +155,9 @@ def main(argv=None) -> dict:
     res = evaluate_convs(model, convs, tok, device, amp_dtype, thresholds=thresholds, batch_size=args.batch_size,
                          max_len=max_len, stride=stride)
     suffix = f"_{args.attention}" if switched else ""
+    if args.save_predictions:
+        path = save_predictions(res["records"], convs, res["thresholds"], run_dir / f"{args.split}_predictions{suffix}.csv.gz")
+        print(f"wrote {path}")
     out = run_dir / f"{args.split}_metrics_eval{suffix}.csv"
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(res["rows"][0]))

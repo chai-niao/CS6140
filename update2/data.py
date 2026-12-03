@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import random
+import unicodedata
 from pathlib import Path
 
 import setup_path  # noqa: F401
@@ -57,16 +58,34 @@ def duplicate_ids(split: str) -> set[str]:
     return set(json.loads(DUPLICATES_FILE.read_text(encoding="utf-8")).get(split, []))
 
 
+def strip_edge_punct(word: str) -> str:
+    """Remove punctuation at both ends of a word: "Yemen." -> "Yemen", "¿verdad?" -> "verdad", "U.S." -> "U.S".
+
+    Only Unicode punctuation (category P*) is removed, so Devanagari vowel signs and other combining marks at
+    the end of a word stay (a regex on \\W would cut them off). A word made of punctuation only is kept as it is;
+    the processed data has none, because split.py attaches punctuation to the neighbouring word."""
+    i, j = 0, len(word)
+    while i < j and unicodedata.category(word[i]).startswith("P"):
+        i += 1
+    while j > i and unicodedata.category(word[j - 1]).startswith("P"):
+        j -= 1
+    return word[i:j] or word
+
+
 def load_convs(data_dir: Path | str, split: str, pairs: list[str], max_per_pair: int = 0, seed: int = 0,
-               drop_duplicates: bool = True) -> list[dict]:
+               drop_duplicates: bool = True, strip_punct: bool = False) -> list[dict]:
     """Conversations of `pairs` in one list. `max_per_pair` > 0 takes a seeded random subset of every pair.
-    Dev and test conversations listed in duplicates.json are dropped unless drop_duplicates is False."""
+    Dev and test conversations listed in duplicates.json are dropped unless drop_duplicates is False.
+    `strip_punct` removes the punctuation at the edges of every word (punctuation ablation); words, languages and
+    labels keep their positions, so the scored positions are exactly those of the normal runs."""
     drop = duplicate_ids(split) if drop_duplicates else set()
     out: list[dict] = []
     for pair in pairs:
         convs = [c for c in load_jsonl(split_path(data_dir, pair, split)) if c["conv_id"] not in drop]
         if max_per_pair and len(convs) > max_per_pair:
             convs = random.Random(seed).sample(convs, max_per_pair)
+        if strip_punct:
+            convs = [{**c, "words": [strip_edge_punct(w) for w in c["words"]]} for c in convs]
         out.extend(convs)
     return out
 
