@@ -54,8 +54,9 @@ def main(argv=None) -> None:
               "|---|---|---|" + "---|" * len(METRICS)]
     per_pair = []
     for g in args.group:
-        name, specs = g.split("=", 1)
-        runs = [read_run(s) for s in specs.split(",") if s]
+        name, spec_text = g.split("=", 1)
+        specs = [s.strip() for s in spec_text.split(",") if s.strip()]  # a stray comma must not shift the run names
+        runs = [read_run(s) for s in specs]
         vals = {k: np.array([r[0][k] for r in runs], dtype=float) for k, _ in METRICS}
         mins = [r[2] for r in runs if r[2] is not None]
 
@@ -67,7 +68,7 @@ def main(argv=None) -> None:
         minutes = " / ".join(f"{m:.0f}" for m in mins)
         lines.append(f"| {name} | {len(runs)} ({seeds}) | " + " | ".join(ms(vals[k]) for k, _ in METRICS)
                      + f" | {minutes} |")
-        for spec, r in zip(specs.split(","), runs):
+        for spec, r in zip(specs, runs):
             detail.append(f"| {name} | {r[3]} | `{Path(spec.split('@')[0]).name}{'@' + spec.split('@')[1] if '@' in spec else ''}` | "
                           + " | ".join(f"{r[0][k]:.4f}" for k, _ in METRICS) + " |")
         f1 = pd.concat([r[1].set_index("pair")["F1"].rename(i) for i, r in enumerate(runs)], axis=1)

@@ -31,7 +31,9 @@ Across the 15 pairs, F1 against the share of 1 to 2 word switches: Pearson r = -
 
 ### 2. Punctuation
 
-| switch type | word ends in punctuation | positions | switch rate | share of all switches | P | R | F1 |
+Conversation type is the dataset's label of the whole conversation (tag, inter- or intra-sentential switching), not of each switch.
+
+| conversation type | word ends in punctuation | positions | switch rate | share of all switches | P | R | F1 |
 |---|---|---|---|---|---|---|---|
 | all | yes | 83,212 | 0.629 | 0.613 | 0.886 | 0.940 | 0.912 |
 | all | no | 568,086 | 0.058 | 0.387 | 0.614 | 0.546 | 0.578 |
@@ -97,7 +99,9 @@ Across the 15 pairs, F1 against the share of 1 to 2 word switches: Pearson r = -
 
 ### 2. Punctuation
 
-| switch type | word ends in punctuation | positions | switch rate | share of all switches | P | R | F1 |
+Conversation type is the dataset's label of the whole conversation (tag, inter- or intra-sentential switching), not of each switch.
+
+| conversation type | word ends in punctuation | positions | switch rate | share of all switches | P | R | F1 |
 |---|---|---|---|---|---|---|---|
 | all | yes | 83,212 | 0.629 | 0.613 | 0.859 | 0.939 | 0.897 |
 | all | no | 568,086 | 0.058 | 0.387 | 0.582 | 0.474 | 0.523 |
@@ -163,7 +167,9 @@ Across the 15 pairs, F1 against the share of 1 to 2 word switches: Pearson r = -
 
 ### 2. Punctuation
 
-| switch type | word ends in punctuation | positions | switch rate | share of all switches | P | R | F1 |
+Conversation type is the dataset's label of the whole conversation (tag, inter- or intra-sentential switching), not of each switch.
+
+| conversation type | word ends in punctuation | positions | switch rate | share of all switches | P | R | F1 |
 |---|---|---|---|---|---|---|---|
 | all | yes | 83,212 | 0.629 | 0.613 | 0.824 | 0.822 | 0.823 |
 | all | no | 568,086 | 0.058 | 0.387 | 0.385 | 0.542 | 0.450 |

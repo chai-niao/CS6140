@@ -13,7 +13,8 @@ Questions and outputs (error_analysis.md, per_pair.csv, samples_<run>.md):
   1. Short switches. Recall of true switches by the length of the coming run (1 to 2, 3 to 6, 7+ words),
      per pair, and the correlation across pairs between F1 and the share of 1 to 2 word switches.
   2. Punctuation. Switch rate, recall and precision after a word that ends in punctuation and after one that
-     does not; the share of switches announced by punctuation, overall and by switch type.
+     does not; the share of switches announced by punctuation, overall and by conversation type (the dataset's
+     cs_type label of the whole conversation).
   3. Timing. How many missed switches were predicted one word early or late, and how many false alarms sit
      next to a true switch.
   4. Duration head. Confusion matrix of the run-length bin at true switches.
@@ -97,12 +98,16 @@ def per_pair_table(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def punctuation_table(df: pd.DataFrame) -> pd.DataFrame:
+    """Switch prediction after words with and without final punctuation, overall and by conversation type.
+
+    cs_type is the dataset's label of the whole conversation (tag, inter- or intra-sentential switching), not of the
+    single switch: an "intra" conversation also contains switches at sentence boundaries."""
     rows = []
     for name, g in [("all", df)] + [(t, df[df["cs_type"] == t]) for t in ("tag", "inter", "intra")]:
         for cue, h in ((True, g[g["punct"]]), (False, g[~g["punct"]])):
             y, pred = h["y_sw"].to_numpy(), h["pred_sw"].to_numpy()
             p, r, f1 = prf(y, pred)
-            rows.append({"switch type": name, "word ends in punctuation": "yes" if cue else "no",
+            rows.append({"conversation type": name, "word ends in punctuation": "yes" if cue else "no",
                          "positions": len(h), "switch rate": float(y.mean()) if len(y) else np.nan,
                          "share of all switches": float(y.sum() / max(1, g["y_sw"].sum())),
                          "P": p, "R": r, "F1": f1})
@@ -232,7 +237,10 @@ def main(argv=None) -> None:
                        "punct_share"]].rename(columns={"recall_0": "recall 1-2", "recall_1": "recall 3-6",
                                                        "recall_2": "recall 7+", "short_share": "share 1-2",
                                                        "punct_share": "share after punct."})), "",
-               "### 2. Punctuation", "", fmt(punctuation_table(df)), "",
+               "### 2. Punctuation", "",
+               "Conversation type is the dataset's label of the whole conversation (tag, inter- or intra-sentential "
+               "switching), not of each switch.", "",
+               fmt(punctuation_table(df)), "",
                "Recall by run length and punctuation cue:", "", fmt(short_by_punct(df)), "",
                "### 3. Timing", ""]
         md += [f"* {k}: {v:,}" for k, v in timing_table(df).items()] + [""]
