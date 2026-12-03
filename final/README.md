@@ -40,8 +40,15 @@ python error_analysis.py --pred "Model B seed 1=results/run_logs/b_seed1/test_pr
                          --pred "Model A without punctuation=results/run_logs/a_nopunct/test_predictions.csv.gz"
 # figures of the report
 python plots_final.py
+# performance JSONs of the submission (from the same result files as seeds.md and the slides)
+python export_performance.py
 # streaming demo: prints P(switch) after every word (needs a checkpoint)
 python demo.py --run_dir <run with model.pt> --pair Spanish_eng --text "Cuando termine mi maestría, I will invest in sustainable projects."
+# the same in the browser, both models side by side; play a sentence or type live (http://127.0.0.1:7860).
+# The language pair is detected from the text, and words are split as in the training data (no spaces needed in
+# Mandarin, Cantonese or Japanese)
+# expects model.pt, config.json and summary.json in runs/model_a and runs/model_b (ignored by git)
+python demo_gui.py
 ```
 
 ## Results
@@ -52,6 +59,7 @@ python demo.py --run_dir <run with model.pt> --pair Spanish_eng --text "Cuando t
 | `results/ablation/` | the attention ablation over three seeds |
 | `results/error_analysis/` | `error_analysis.md` (recall by run length, punctuation, timing, duration confusion), `per_pair.csv`, `manual_audit_summary.md` (200 sampled errors of the four weakest pairs checked for tagging errors). The error samples quote the gated data and are written locally by `error_analysis.py`, not committed |
 | `results/figures/` | `f1_by_pair_seeds.png`, `punct_ablation.png` |
+| `results/performance/` | Performance JSONs (`export_performance.py`): `summary.json` (final F1 and duration accuracy, sigma and the lowest-variance model, the multitask comparison), `baseline.json`, `model_a_xlmr.json` and `model_b_qwen.json` (overall and per pair, every seed, thresholds), `ablations.json` (attention mask, punctuation, loss weighting) |
 
 Key numbers (test split, mean over 15 pairs):
 
