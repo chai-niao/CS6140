@@ -51,11 +51,11 @@ def predict(model, loader, device: torch.device, amp_dtype=None, cs_type_of: dic
     """Run the model over a loader.
 
     Returns (records, losses): records has one entry per labelled position (y_sw != -1) with
-    pair, cs_type, p_switch = P(switch), y_sw, dur_pred = argmax of the duration head, y_dur;
+    pair, conv_id, cs_type, p_switch = P(switch), y_sw, dur_pred = argmax of the duration head, y_dur;
     losses are the mean switch / duration / total loss over batches (empty dict without loss_fn)."""
     model.eval()
     cs_type_of = cs_type_of or {}
-    pairs, types, probs, y_sws, dur_preds, y_durs = [], [], [], [], [], []
+    pairs, conv_col, types, probs, y_sws, dur_preds, y_durs = [], [], [], [], [], [], []
     sums = {"total": 0.0, "switch": 0.0, "duration": 0.0}
     n_batches = 0
     for batch in loader:
@@ -73,6 +73,7 @@ def predict(model, loader, device: torch.device, amp_dtype=None, cs_type_of: dic
         rows = mask.nonzero(as_tuple=False)[:, 0].tolist()  # window index of every labelled position, row-major like the mask
         conv_ids = batch["conv_id"]
         pairs.extend(pair_of(conv_ids[r]) for r in rows)
+        conv_col.extend(conv_ids[r] for r in rows)
         types.extend(cs_type_of.get(conv_ids[r], "unknown") for r in rows)
         probs.append(p.cpu().numpy().astype(np.float32))
         y_sws.append(b["y_sw"][mask].cpu().numpy().astype(np.int8))
@@ -80,6 +81,7 @@ def predict(model, loader, device: torch.device, amp_dtype=None, cs_type_of: dic
         y_durs.append(b["y_dur"][mask].cpu().numpy().astype(np.int8))
     records = {
         "pair": np.array(pairs, dtype=object),
+        "conv_id": np.array(conv_col, dtype=object),
         "cs_type": np.array(types, dtype=object),
         "p_switch": np.concatenate(probs) if probs else np.zeros(0, np.float32),
         "y_sw": np.concatenate(y_sws) if y_sws else np.zeros(0, np.int8),

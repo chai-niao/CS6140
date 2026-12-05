@@ -1,0 +1,49 @@
+{
+  "comment": "Final stage: cost of the duration task for Model B on all data (seed 42): lambda_duration 0 (switch head only) and 0.5.",
+  "streaming_check": 0,
+  "keep_checkpoints": false,
+  "runs": [
+    {
+      "name": "b_lam0",
+      "args": [
+        "--model",
+        "qwen",
+        "--epochs",
+        "2",
+        "--batch_size",
+        "4",
+        "--grad_accum",
+        "8",
+        "--data_parallel",
+        "0",
+        "--eval_every",
+        "500",
+        "--time_budget_min",
+        "150",
+        "--lambda_duration",
+        "0"
+      ]
+    },
+    {
+      "name": "b_lam05",
+      "args": [
+        "--model",
+        "qwen",
+        "--epochs",
+        "2",
+        "--batch_size",
+        "4",
+        "--grad_accum",
+        "8",
+        "--data_parallel",
+        "0",
+        "--eval_every",
+        "500",
+        "--time_budget_min",
+        "150",
+        "--lambda_duration",
+        "0.5"
+      ]
+    }
+  ]
+}

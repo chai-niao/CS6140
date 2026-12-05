@@ -1,0 +1,38 @@
+{
+  "trained_attention": "bidirectional",
+  "eval_attention": "causal",
+  "split": "test",
+  "thresholds_tuned_on": "dev, under the evaluation attention",
+  "summary": {
+    "pairs": 15,
+    "mean_F1": 0.5522,
+    "sigma_F1": 0.0539,
+    "min_F1": 0.4445,
+    "min_pair": "Philippines_eng",
+    "max_F1": 0.652,
+    "max_pair": "Korean_eng",
+    "mean_F1_at_0.5": 0.5225,
+    "mean_dur_acc": 0.5296,
+    "mean_F1_macro_by_type": 0.5519,
+    "mean_F1_inter": 0.669,
+    "mean_F1_intra": 0.4351,
+    "mean_F1_tag": 0.5515
+  },
+  "thresholds": {
+    "Arabic_eng": 0.9,
+    "Can_Eng": 0.7,
+    "Chinese_eng": 0.8,
+    "French_eng": 0.75,
+    "German_Eng": 0.85,
+    "German_French": 0.9,
+    "Hindi_eng": 0.2,
+    "Italian_eng": 0.9,
+    "Japanese_eng": 0.7,
+    "Korean_eng": 0.65,
+    "Malay_eng": 0.45,
+    "Philippines_eng": 0.45,
+    "Russian_eng": 0.85,
+    "Spanish_eng": 0.65,
+    "Vietnamese_eng": 0.65
+  }
+}

@@ -1,0 +1,348 @@
+== train.py  2026-12-03 06:46:53  out_dir = /kaggle/working/runs/b_seed1
+device cuda, mixed precision torch.float16, torch 2.11.0+cu130
+15 pairs: Arabic_eng Hindi_eng Korean_eng Russian_eng Chinese_eng Can_Eng Japanese_eng Spanish_eng French_eng German_Eng Italian_eng Malay_eng Philippines_eng Vietnamese_eng German_French
+conversations: train 95,038, dev 11,871 (periodic eval on 1,500), test 11,874; dev and test exclude 7 and 8 conversations that duplicate an earlier split
+training positions 5,217,388, switches 686,584 (13.2%), duration bins [234079, 156222, 296283]
+95,630 training windows of <= 256 subwords, 23,908 batches per epoch (tokenized in 34s)
+Qwen/Qwen2.5-0.5B (Qwen2Model, causal by construction), 24 layers, hidden 896, 494.0M parameters, 494.0M trainable
+L = 1 * CE_switch + 1 * CE_duration, ignore_index = -1, switch class weights [1.0, 6.599052906036377], duration class weights [0.9777098298072815, 1.4649749994277954, 0.7724416851997375]
+5,978 optimizer steps (2 epochs x 2,989), warmup 358, lr 2e-05, head lr 0.0001, batch 4 x accumulation 8
+fp16 gradient overflow at step 1; GradScaler skipped the update (loss scale now 32768), 1 so far
+step     20/5978  epoch 0.01  loss 1.8186  switch 0.7108  duration 1.1078  lr 1.12e-06  1.42s/step
+step     40/5978  epoch 0.01  loss 1.6435  switch 0.6190  duration 1.0245  lr 2.23e-06  1.29s/step
+fp16 gradient overflow at step 56; GradScaler skipped the update (loss scale now 16384), 2 so far
+step     60/5978  epoch 0.02  loss 1.4282  switch 0.4758  duration 0.9524  lr 3.35e-06  1.34s/step
+step     80/5978  epoch 0.03  loss 1.3280  switch 0.4192  duration 0.9088  lr 4.47e-06  1.32s/step
+step    100/5978  epoch 0.03  loss 1.2284  switch 0.3642  duration 0.8641  lr 5.59e-06  1.29s/step
+step    120/5978  epoch 0.04  loss 1.1913  switch 0.3487  duration 0.8426  lr 6.70e-06  1.31s/step
+step    140/5978  epoch 0.05  loss 1.1585  switch 0.3266  duration 0.8319  lr 7.82e-06  1.33s/step
+step    160/5978  epoch 0.05  loss 1.1274  switch 0.3151  duration 0.8123  lr 8.94e-06  1.33s/step
+step    180/5978  epoch 0.06  loss 1.1307  switch 0.3124  duration 0.8184  lr 1.01e-05  1.35s/step
+step    200/5978  epoch 0.07  loss 1.0634  switch 0.2831  duration 0.7803  lr 1.12e-05  1.32s/step
+step    220/5978  epoch 0.07  loss 1.1182  switch 0.3115  duration 0.8067  lr 1.23e-05  1.31s/step
+step    240/5978  epoch 0.08  loss 1.1011  switch 0.2959  duration 0.8052  lr 1.34e-05  1.30s/step
+step    260/5978  epoch 0.09  loss 1.1113  switch 0.2926  duration 0.8187  lr 1.45e-05  1.31s/step
+step    280/5978  epoch 0.09  loss 1.0830  switch 0.2872  duration 0.7958  lr 1.56e-05  1.32s/step
+step    300/5978  epoch 0.10  loss 1.0612  switch 0.2795  duration 0.7817  lr 1.68e-05  1.30s/step
+step    320/5978  epoch 0.11  loss 1.0748  switch 0.2875  duration 0.7873  lr 1.79e-05  1.31s/step
+step    340/5978  epoch 0.11  loss 1.0749  switch 0.2842  duration 0.7907  lr 1.90e-05  1.33s/step
+step    360/5978  epoch 0.12  loss 1.0439  switch 0.2656  duration 0.7783  lr 2.00e-05  1.29s/step
+step    380/5978  epoch 0.13  loss 1.0102  switch 0.2642  duration 0.7460  lr 1.99e-05  1.28s/step
+step    400/5978  epoch 0.13  loss 1.0434  switch 0.2751  duration 0.7684  lr 1.99e-05  1.30s/step
+step    420/5978  epoch 0.14  loss 1.0569  switch 0.2694  duration 0.7876  lr 1.98e-05  1.31s/step
+step    440/5978  epoch 0.15  loss 1.0002  switch 0.2570  duration 0.7432  lr 1.97e-05  1.30s/step
+step    460/5978  epoch 0.15  loss 1.0627  switch 0.2795  duration 0.7832  lr 1.96e-05  1.33s/step
+step    480/5978  epoch 0.16  loss 1.0222  switch 0.2519  duration 0.7703  lr 1.96e-05  1.33s/step
+step    500/5978  epoch 0.17  loss 1.0236  switch 0.2614  duration 0.7621  lr 1.95e-05  1.31s/step
+  dev @ step 500: loss 1.0260 (switch 0.2655, duration 0.7605), mean F1@0.5 0.6779, tuned 0.7774, sigma 0.0715, dur acc 0.6700
+step    520/5978  epoch 0.17  loss 1.0312  switch 0.2655  duration 0.7657  lr 1.94e-05  1.29s/step
+step    540/5978  epoch 0.18  loss 1.0479  switch 0.2722  duration 0.7757  lr 1.94e-05  1.33s/step
+step    560/5978  epoch 0.19  loss 1.0558  switch 0.2673  duration 0.7885  lr 1.93e-05  1.27s/step
+step    580/5978  epoch 0.19  loss 0.9982  switch 0.2519  duration 0.7463  lr 1.92e-05  1.30s/step
+step    600/5978  epoch 0.20  loss 1.0014  switch 0.2533  duration 0.7481  lr 1.91e-05  1.30s/step
+step    620/5978  epoch 0.21  loss 1.0043  switch 0.2591  duration 0.7452  lr 1.91e-05  1.27s/step
+step    640/5978  epoch 0.21  loss 1.0388  switch 0.2700  duration 0.7688  lr 1.90e-05  1.32s/step
+step    660/5978  epoch 0.22  loss 1.0317  switch 0.2601  duration 0.7716  lr 1.89e-05  1.30s/step
+step    680/5978  epoch 0.23  loss 1.0181  switch 0.2545  duration 0.7636  lr 1.89e-05  1.31s/step
+step    700/5978  epoch 0.23  loss 1.0050  switch 0.2590  duration 0.7460  lr 1.88e-05  1.30s/step
+fp16 gradient overflow at step 714; GradScaler skipped the update (loss scale now 8192), 3 so far
+step    720/5978  epoch 0.24  loss 0.9848  switch 0.2474  duration 0.7374  lr 1.87e-05  1.37s/step
+step    740/5978  epoch 0.25  loss 1.0323  switch 0.2673  duration 0.7650  lr 1.86e-05  1.31s/step
+step    760/5978  epoch 0.26  loss 0.9874  switch 0.2525  duration 0.7349  lr 1.86e-05  1.31s/step
+step    780/5978  epoch 0.26  loss 0.9681  switch 0.2452  duration 0.7229  lr 1.85e-05  1.30s/step
+step    800/5978  epoch 0.27  loss 0.9863  switch 0.2439  duration 0.7423  lr 1.84e-05  1.30s/step
+step    820/5978  epoch 0.28  loss 0.9778  switch 0.2482  duration 0.7296  lr 1.84e-05  1.28s/step
+step    840/5978  epoch 0.28  loss 1.0368  switch 0.2651  duration 0.7716  lr 1.83e-05  1.29s/step
+step    860/5978  epoch 0.29  loss 1.0062  switch 0.2491  duration 0.7572  lr 1.82e-05  1.35s/step
+step    880/5978  epoch 0.30  loss 0.9715  switch 0.2450  duration 0.7265  lr 1.81e-05  1.30s/step
+step    900/5978  epoch 0.30  loss 1.0184  switch 0.2553  duration 0.7631  lr 1.81e-05  1.33s/step
+step    920/5978  epoch 0.31  loss 1.0139  switch 0.2621  duration 0.7518  lr 1.80e-05  1.29s/step
+step    940/5978  epoch 0.32  loss 0.9820  switch 0.2452  duration 0.7368  lr 1.79e-05  1.34s/step
+step    960/5978  epoch 0.32  loss 1.0180  switch 0.2563  duration 0.7617  lr 1.79e-05  1.30s/step
+step    980/5978  epoch 0.33  loss 0.9877  switch 0.2497  duration 0.7379  lr 1.78e-05  1.28s/step
+step   1000/5978  epoch 0.34  loss 1.0130  switch 0.2572  duration 0.7558  lr 1.77e-05  1.31s/step
+  dev @ step 1000: loss 0.9792 (switch 0.2491, duration 0.7301), mean F1@0.5 0.7248, tuned 0.7887, sigma 0.0722, dur acc 0.7067
+step   1020/5978  epoch 0.34  loss 0.9797  switch 0.2400  duration 0.7396  lr 1.76e-05  1.29s/step
+step   1040/5978  epoch 0.35  loss 0.9870  switch 0.2415  duration 0.7455  lr 1.76e-05  1.27s/step
+step   1060/5978  epoch 0.36  loss 0.9835  switch 0.2466  duration 0.7369  lr 1.75e-05  1.30s/step
+step   1080/5978  epoch 0.36  loss 0.9724  switch 0.2437  duration 0.7287  lr 1.74e-05  1.30s/step
+step   1100/5978  epoch 0.37  loss 0.9851  switch 0.2361  duration 0.7490  lr 1.74e-05  1.31s/step
+step   1120/5978  epoch 0.38  loss 0.9834  switch 0.2445  duration 0.7389  lr 1.73e-05  1.31s/step
+step   1140/5978  epoch 0.38  loss 0.9956  switch 0.2464  duration 0.7492  lr 1.72e-05  1.32s/step
+step   1160/5978  epoch 0.39  loss 0.9816  switch 0.2488  duration 0.7327  lr 1.71e-05  1.31s/step
+step   1180/5978  epoch 0.40  loss 0.9821  switch 0.2444  duration 0.7377  lr 1.71e-05  1.29s/step
+step   1200/5978  epoch 0.40  loss 0.9995  switch 0.2474  duration 0.7522  lr 1.70e-05  1.31s/step
+step   1220/5978  epoch 0.41  loss 0.9650  switch 0.2420  duration 0.7230  lr 1.69e-05  1.31s/step
+step   1240/5978  epoch 0.42  loss 0.9717  switch 0.2367  duration 0.7350  lr 1.69e-05  1.34s/step
+step   1260/5978  epoch 0.42  loss 0.9554  switch 0.2340  duration 0.7214  lr 1.68e-05  1.29s/step
+step   1280/5978  epoch 0.43  loss 0.9702  switch 0.2374  duration 0.7328  lr 1.67e-05  1.30s/step
+step   1300/5978  epoch 0.44  loss 0.9721  switch 0.2400  duration 0.7321  lr 1.66e-05  1.31s/step
+step   1320/5978  epoch 0.44  loss 0.9487  switch 0.2325  duration 0.7162  lr 1.66e-05  1.28s/step
+step   1340/5978  epoch 0.45  loss 0.9797  switch 0.2397  duration 0.7400  lr 1.65e-05  1.30s/step
+step   1360/5978  epoch 0.46  loss 0.9659  switch 0.2474  duration 0.7185  lr 1.64e-05  1.29s/step
+step   1380/5978  epoch 0.46  loss 0.9951  switch 0.2446  duration 0.7505  lr 1.64e-05  1.29s/step
+step   1400/5978  epoch 0.47  loss 0.9677  switch 0.2335  duration 0.7342  lr 1.63e-05  1.30s/step
+step   1420/5978  epoch 0.48  loss 0.9748  switch 0.2377  duration 0.7370  lr 1.62e-05  1.31s/step
+step   1440/5978  epoch 0.48  loss 0.9669  switch 0.2429  duration 0.7240  lr 1.61e-05  1.31s/step
+step   1460/5978  epoch 0.49  loss 0.9567  switch 0.2410  duration 0.7157  lr 1.61e-05  1.30s/step
+step   1480/5978  epoch 0.50  loss 0.9758  switch 0.2378  duration 0.7380  lr 1.60e-05  1.31s/step
+step   1500/5978  epoch 0.50  loss 0.9582  switch 0.2437  duration 0.7145  lr 1.59e-05  1.32s/step
+  dev @ step 1500: loss 0.9630 (switch 0.2413, duration 0.7217), mean F1@0.5 0.7280, tuned 0.7939, sigma 0.0751, dur acc 0.6998
+step   1520/5978  epoch 0.51  loss 0.9350  switch 0.2256  duration 0.7094  lr 1.59e-05  1.30s/step
+step   1540/5978  epoch 0.52  loss 0.9678  switch 0.2385  duration 0.7294  lr 1.58e-05  1.31s/step
+step   1560/5978  epoch 0.52  loss 0.9724  switch 0.2386  duration 0.7338  lr 1.57e-05  1.31s/step
+step   1580/5978  epoch 0.53  loss 0.9636  switch 0.2321  duration 0.7314  lr 1.57e-05  1.27s/step
+step   1600/5978  epoch 0.54  loss 0.9772  switch 0.2469  duration 0.7303  lr 1.56e-05  1.29s/step
+step   1620/5978  epoch 0.54  loss 0.9160  switch 0.2107  duration 0.7054  lr 1.55e-05  1.29s/step
+step   1640/5978  epoch 0.55  loss 0.9523  switch 0.2361  duration 0.7162  lr 1.54e-05  1.32s/step
+step   1660/5978  epoch 0.56  loss 0.9342  switch 0.2302  duration 0.7040  lr 1.54e-05  1.26s/step
+step   1680/5978  epoch 0.56  loss 0.9597  switch 0.2361  duration 0.7235  lr 1.53e-05  1.28s/step
+step   1700/5978  epoch 0.57  loss 0.9701  switch 0.2354  duration 0.7346  lr 1.52e-05  1.27s/step
+step   1720/5978  epoch 0.58  loss 0.9552  switch 0.2422  duration 0.7130  lr 1.52e-05  1.33s/step
+step   1740/5978  epoch 0.58  loss 0.9531  switch 0.2320  duration 0.7211  lr 1.51e-05  1.32s/step
+step   1760/5978  epoch 0.59  loss 0.9710  switch 0.2368  duration 0.7343  lr 1.50e-05  1.30s/step
+step   1780/5978  epoch 0.60  loss 0.9618  switch 0.2379  duration 0.7239  lr 1.49e-05  1.31s/step
+step   1800/5978  epoch 0.60  loss 0.9422  switch 0.2308  duration 0.7113  lr 1.49e-05  1.31s/step
+step   1820/5978  epoch 0.61  loss 0.9461  switch 0.2317  duration 0.7143  lr 1.48e-05  1.30s/step
+step   1840/5978  epoch 0.62  loss 0.9737  switch 0.2490  duration 0.7247  lr 1.47e-05  1.30s/step
+step   1860/5978  epoch 0.62  loss 0.9444  switch 0.2299  duration 0.7145  lr 1.47e-05  1.28s/step
+step   1880/5978  epoch 0.63  loss 0.9455  switch 0.2272  duration 0.7183  lr 1.46e-05  1.32s/step
+step   1900/5978  epoch 0.64  loss 0.9462  switch 0.2265  duration 0.7197  lr 1.45e-05  1.29s/step
+step   1920/5978  epoch 0.64  loss 0.9413  switch 0.2299  duration 0.7114  lr 1.44e-05  1.27s/step
+step   1940/5978  epoch 0.65  loss 0.9411  switch 0.2305  duration 0.7106  lr 1.44e-05  1.28s/step
+step   1960/5978  epoch 0.66  loss 0.9723  switch 0.2376  duration 0.7347  lr 1.43e-05  1.28s/step
+step   1980/5978  epoch 0.66  loss 0.9454  switch 0.2283  duration 0.7170  lr 1.42e-05  1.29s/step
+step   2000/5978  epoch 0.67  loss 0.9373  switch 0.2301  duration 0.7072  lr 1.42e-05  1.31s/step
+  dev @ step 2000: loss 0.9493 (switch 0.2357, duration 0.7136), mean F1@0.5 0.7477, tuned 0.7967, sigma 0.0675, dur acc 0.7098
+step   2020/5978  epoch 0.68  loss 0.9553  switch 0.2363  duration 0.7190  lr 1.41e-05  1.32s/step
+step   2040/5978  epoch 0.68  loss 0.9682  switch 0.2383  duration 0.7299  lr 1.40e-05  1.30s/step
+step   2060/5978  epoch 0.69  loss 0.9508  switch 0.2331  duration 0.7177  lr 1.39e-05  1.30s/step
+step   2080/5978  epoch 0.70  loss 0.9497  switch 0.2282  duration 0.7215  lr 1.39e-05  1.32s/step
+step   2100/5978  epoch 0.70  loss 0.9492  switch 0.2296  duration 0.7196  lr 1.38e-05  1.28s/step
+step   2120/5978  epoch 0.71  loss 0.9445  switch 0.2234  duration 0.7210  lr 1.37e-05  1.28s/step
+step   2140/5978  epoch 0.72  loss 0.9727  switch 0.2344  duration 0.7383  lr 1.37e-05  1.31s/step
+step   2160/5978  epoch 0.72  loss 0.9305  switch 0.2250  duration 0.7055  lr 1.36e-05  1.31s/step
+step   2180/5978  epoch 0.73  loss 0.9608  switch 0.2399  duration 0.7210  lr 1.35e-05  1.31s/step
+step   2200/5978  epoch 0.74  loss 0.9488  switch 0.2369  duration 0.7119  lr 1.34e-05  1.29s/step
+step   2220/5978  epoch 0.74  loss 0.9608  switch 0.2330  duration 0.7279  lr 1.34e-05  1.31s/step
+step   2240/5978  epoch 0.75  loss 0.9439  switch 0.2280  duration 0.7159  lr 1.33e-05  1.32s/step
+step   2260/5978  epoch 0.76  loss 0.9506  switch 0.2252  duration 0.7254  lr 1.32e-05  1.30s/step
+step   2280/5978  epoch 0.76  loss 0.9506  switch 0.2326  duration 0.7180  lr 1.32e-05  1.31s/step
+step   2300/5978  epoch 0.77  loss 0.9643  switch 0.2340  duration 0.7304  lr 1.31e-05  1.29s/step
+step   2320/5978  epoch 0.78  loss 0.9337  switch 0.2286  duration 0.7050  lr 1.30e-05  1.28s/step
+step   2340/5978  epoch 0.78  loss 0.9846  switch 0.2434  duration 0.7412  lr 1.29e-05  1.33s/step
+step   2360/5978  epoch 0.79  loss 0.9484  switch 0.2369  duration 0.7115  lr 1.29e-05  1.30s/step
+step   2380/5978  epoch 0.80  loss 0.9531  switch 0.2349  duration 0.7182  lr 1.28e-05  1.30s/step
+step   2400/5978  epoch 0.80  loss 0.9285  switch 0.2179  duration 0.7106  lr 1.27e-05  1.27s/step
+step   2420/5978  epoch 0.81  loss 0.9173  switch 0.2187  duration 0.6986  lr 1.27e-05  1.30s/step
+step   2440/5978  epoch 0.82  loss 0.9348  switch 0.2208  duration 0.7140  lr 1.26e-05  1.27s/step
+step   2460/5978  epoch 0.82  loss 0.9738  switch 0.2374  duration 0.7365  lr 1.25e-05  1.29s/step
+step   2480/5978  epoch 0.83  loss 0.8806  switch 0.2123  duration 0.6683  lr 1.24e-05  1.28s/step
+step   2500/5978  epoch 0.84  loss 0.9698  switch 0.2418  duration 0.7279  lr 1.24e-05  1.27s/step
+  dev @ step 2500: loss 0.9446 (switch 0.2324, duration 0.7122), mean F1@0.5 0.7386, tuned 0.7996, sigma 0.0662, dur acc 0.6852
+step   2520/5978  epoch 0.84  loss 0.9406  switch 0.2266  duration 0.7140  lr 1.23e-05  1.30s/step
+step   2540/5978  epoch 0.85  loss 0.9697  switch 0.2392  duration 0.7305  lr 1.22e-05  1.27s/step
+step   2560/5978  epoch 0.86  loss 0.9233  switch 0.2259  duration 0.6973  lr 1.22e-05  1.30s/step
+step   2580/5978  epoch 0.86  loss 0.9253  switch 0.2245  duration 0.7007  lr 1.21e-05  1.31s/step
+step   2600/5978  epoch 0.87  loss 0.9339  switch 0.2243  duration 0.7097  lr 1.20e-05  1.29s/step
+step   2620/5978  epoch 0.88  loss 0.9556  switch 0.2332  duration 0.7224  lr 1.20e-05  1.30s/step
+step   2640/5978  epoch 0.88  loss 0.9594  switch 0.2327  duration 0.7266  lr 1.19e-05  1.29s/step
+step   2660/5978  epoch 0.89  loss 0.9026  switch 0.2183  duration 0.6844  lr 1.18e-05  1.30s/step
+step   2680/5978  epoch 0.90  loss 0.9549  switch 0.2379  duration 0.7170  lr 1.17e-05  1.31s/step
+step   2700/5978  epoch 0.90  loss 0.9555  switch 0.2334  duration 0.7220  lr 1.17e-05  1.32s/step
+step   2720/5978  epoch 0.91  loss 0.9502  switch 0.2340  duration 0.7162  lr 1.16e-05  1.28s/step
+step   2740/5978  epoch 0.92  loss 0.9549  switch 0.2288  duration 0.7261  lr 1.15e-05  1.30s/step
+step   2760/5978  epoch 0.92  loss 0.9378  switch 0.2267  duration 0.7111  lr 1.15e-05  1.31s/step
+step   2780/5978  epoch 0.93  loss 0.9072  switch 0.2100  duration 0.6972  lr 1.14e-05  1.27s/step
+step   2800/5978  epoch 0.94  loss 0.9339  switch 0.2244  duration 0.7095  lr 1.13e-05  1.31s/step
+step   2820/5978  epoch 0.94  loss 0.9452  switch 0.2320  duration 0.7132  lr 1.12e-05  1.27s/step
+step   2840/5978  epoch 0.95  loss 0.9330  switch 0.2242  duration 0.7088  lr 1.12e-05  1.26s/step
+step   2860/5978  epoch 0.96  loss 0.9334  switch 0.2263  duration 0.7071  lr 1.11e-05  1.30s/step
+step   2880/5978  epoch 0.96  loss 0.9307  switch 0.2229  duration 0.7077  lr 1.10e-05  1.30s/step
+step   2900/5978  epoch 0.97  loss 0.9063  switch 0.2134  duration 0.6928  lr 1.10e-05  1.30s/step
+step   2920/5978  epoch 0.98  loss 0.9304  switch 0.2223  duration 0.7081  lr 1.09e-05  1.27s/step
+step   2940/5978  epoch 0.98  loss 0.9403  switch 0.2305  duration 0.7098  lr 1.08e-05  1.26s/step
+step   2960/5978  epoch 0.99  loss 0.8872  switch 0.2077  duration 0.6795  lr 1.07e-05  1.29s/step
+step   2980/5978  epoch 1.00  loss 0.9398  switch 0.2270  duration 0.7129  lr 1.07e-05  1.29s/step
+  dev @ step 2986: loss 0.9303 (switch 0.2294, duration 0.7009), mean F1@0.5 0.7457, tuned 0.7995, sigma 0.0655, dur acc 0.6989
+step   3000/5978  epoch 1.00  loss 0.8942  switch 0.2117  duration 0.6826  lr 1.06e-05  0.91s/step
+  dev @ step 3000: loss 0.9384 (switch 0.2328, duration 0.7055), mean F1@0.5 0.7379, tuned 0.8010, sigma 0.0639, dur acc 0.6959
+step   3020/5978  epoch 1.01  loss 0.8503  switch 0.1976  duration 0.6528  lr 1.05e-05  1.30s/step
+step   3040/5978  epoch 1.02  loss 0.8274  switch 0.1876  duration 0.6398  lr 1.05e-05  1.29s/step
+step   3060/5978  epoch 1.02  loss 0.7992  switch 0.1774  duration 0.6218  lr 1.04e-05  1.29s/step
+step   3080/5978  epoch 1.03  loss 0.8441  switch 0.1928  duration 0.6513  lr 1.03e-05  1.32s/step
+step   3100/5978  epoch 1.04  loss 0.8199  switch 0.1923  duration 0.6277  lr 1.02e-05  1.28s/step
+step   3120/5978  epoch 1.04  loss 0.8438  switch 0.1944  duration 0.6494  lr 1.02e-05  1.28s/step
+step   3140/5978  epoch 1.05  loss 0.8207  switch 0.1961  duration 0.6246  lr 1.01e-05  1.29s/step
+step   3160/5978  epoch 1.06  loss 0.8185  switch 0.1907  duration 0.6278  lr 1.00e-05  1.28s/step
+step   3180/5978  epoch 1.06  loss 0.8456  switch 0.1992  duration 0.6464  lr 9.96e-06  1.29s/step
+step   3200/5978  epoch 1.07  loss 0.8460  switch 0.1944  duration 0.6516  lr 9.89e-06  1.28s/step
+step   3220/5978  epoch 1.08  loss 0.8455  switch 0.2043  duration 0.6412  lr 9.81e-06  1.33s/step
+step   3240/5978  epoch 1.08  loss 0.8473  switch 0.2005  duration 0.6468  lr 9.74e-06  1.29s/step
+step   3260/5978  epoch 1.09  loss 0.8019  switch 0.1888  duration 0.6132  lr 9.67e-06  1.29s/step
+step   3280/5978  epoch 1.10  loss 0.8149  switch 0.1892  duration 0.6257  lr 9.60e-06  1.30s/step
+step   3300/5978  epoch 1.11  loss 0.8091  switch 0.1901  duration 0.6190  lr 9.53e-06  1.30s/step
+step   3320/5978  epoch 1.11  loss 0.7954  switch 0.1760  duration 0.6194  lr 9.46e-06  1.28s/step
+step   3340/5978  epoch 1.12  loss 0.8009  switch 0.1847  duration 0.6162  lr 9.39e-06  1.31s/step
+step   3360/5978  epoch 1.13  loss 0.8262  switch 0.1882  duration 0.6380  lr 9.32e-06  1.32s/step
+step   3380/5978  epoch 1.13  loss 0.8188  switch 0.1871  duration 0.6317  lr 9.25e-06  1.31s/step
+step   3400/5978  epoch 1.14  loss 0.8336  switch 0.1941  duration 0.6395  lr 9.17e-06  1.28s/step
+step   3420/5978  epoch 1.15  loss 0.8118  switch 0.1854  duration 0.6263  lr 9.10e-06  1.32s/step
+step   3440/5978  epoch 1.15  loss 0.8395  switch 0.1934  duration 0.6460  lr 9.03e-06  1.29s/step
+step   3460/5978  epoch 1.16  loss 0.8327  switch 0.1946  duration 0.6380  lr 8.96e-06  1.29s/step
+step   3480/5978  epoch 1.17  loss 0.7808  switch 0.1724  duration 0.6084  lr 8.89e-06  1.27s/step
+step   3500/5978  epoch 1.17  loss 0.8140  switch 0.1920  duration 0.6220  lr 8.82e-06  1.33s/step
+  dev @ step 3500: loss 0.9534 (switch 0.2383, duration 0.7150), mean F1@0.5 0.7380, tuned 0.7986, sigma 0.0668, dur acc 0.7091
+step   3520/5978  epoch 1.18  loss 0.8422  switch 0.1956  duration 0.6466  lr 8.75e-06  1.29s/step
+step   3540/5978  epoch 1.19  loss 0.8435  switch 0.1962  duration 0.6473  lr 8.68e-06  1.30s/step
+step   3560/5978  epoch 1.19  loss 0.8350  switch 0.1981  duration 0.6368  lr 8.60e-06  1.34s/step
+step   3580/5978  epoch 1.20  loss 0.8115  switch 0.1853  duration 0.6262  lr 8.53e-06  1.31s/step
+step   3600/5978  epoch 1.21  loss 0.8123  switch 0.1944  duration 0.6179  lr 8.46e-06  1.34s/step
+step   3620/5978  epoch 1.21  loss 0.8311  switch 0.1914  duration 0.6398  lr 8.39e-06  1.29s/step
+step   3640/5978  epoch 1.22  loss 0.8129  switch 0.1780  duration 0.6349  lr 8.32e-06  1.31s/step
+step   3660/5978  epoch 1.23  loss 0.8321  switch 0.1903  duration 0.6417  lr 8.25e-06  1.30s/step
+step   3680/5978  epoch 1.23  loss 0.8222  switch 0.1907  duration 0.6316  lr 8.18e-06  1.28s/step
+step   3700/5978  epoch 1.24  loss 0.8548  switch 0.2105  duration 0.6443  lr 8.11e-06  1.31s/step
+step   3720/5978  epoch 1.25  loss 0.8124  switch 0.1898  duration 0.6225  lr 8.04e-06  1.30s/step
+step   3740/5978  epoch 1.25  loss 0.7963  switch 0.1806  duration 0.6156  lr 7.96e-06  1.30s/step
+step   3760/5978  epoch 1.26  loss 0.8136  switch 0.1873  duration 0.6262  lr 7.89e-06  1.30s/step
+step   3780/5978  epoch 1.27  loss 0.7713  switch 0.1762  duration 0.5951  lr 7.82e-06  1.29s/step
+step   3800/5978  epoch 1.27  loss 0.8307  switch 0.1871  duration 0.6436  lr 7.75e-06  1.27s/step
+step   3820/5978  epoch 1.28  loss 0.8236  switch 0.1893  duration 0.6343  lr 7.68e-06  1.27s/step
+step   3840/5978  epoch 1.29  loss 0.8141  switch 0.1886  duration 0.6254  lr 7.61e-06  1.28s/step
+step   3860/5978  epoch 1.29  loss 0.8035  switch 0.1836  duration 0.6200  lr 7.54e-06  1.30s/step
+step   3880/5978  epoch 1.30  loss 0.8162  switch 0.1954  duration 0.6209  lr 7.47e-06  1.30s/step
+step   3900/5978  epoch 1.31  loss 0.8182  switch 0.1883  duration 0.6300  lr 7.40e-06  1.26s/step
+step   3920/5978  epoch 1.31  loss 0.8179  switch 0.1929  duration 0.6249  lr 7.32e-06  1.31s/step
+step   3940/5978  epoch 1.32  loss 0.8129  switch 0.1886  duration 0.6242  lr 7.25e-06  1.29s/step
+step   3960/5978  epoch 1.33  loss 0.8316  switch 0.1937  duration 0.6379  lr 7.18e-06  1.28s/step
+step   3980/5978  epoch 1.33  loss 0.8136  switch 0.1914  duration 0.6222  lr 7.11e-06  1.27s/step
+step   4000/5978  epoch 1.34  loss 0.7895  switch 0.1825  duration 0.6071  lr 7.04e-06  1.27s/step
+  dev @ step 4000: loss 0.9575 (switch 0.2378, duration 0.7196), mean F1@0.5 0.7458, tuned 0.8011, sigma 0.0667, dur acc 0.7038
+step   4020/5978  epoch 1.35  loss 0.8071  switch 0.1738  duration 0.6333  lr 6.97e-06  1.30s/step
+step   4040/5978  epoch 1.35  loss 0.7696  switch 0.1838  duration 0.5858  lr 6.90e-06  1.30s/step
+step   4060/5978  epoch 1.36  loss 0.8170  switch 0.1995  duration 0.6175  lr 6.83e-06  1.27s/step
+step   4080/5978  epoch 1.37  loss 0.8210  switch 0.1988  duration 0.6222  lr 6.75e-06  1.29s/step
+step   4100/5978  epoch 1.37  loss 0.7980  switch 0.1876  duration 0.6104  lr 6.68e-06  1.30s/step
+step   4120/5978  epoch 1.38  loss 0.7919  switch 0.1838  duration 0.6081  lr 6.61e-06  1.30s/step
+step   4140/5978  epoch 1.39  loss 0.8096  switch 0.1920  duration 0.6176  lr 6.54e-06  1.31s/step
+step   4160/5978  epoch 1.39  loss 0.8262  switch 0.1951  duration 0.6311  lr 6.47e-06  1.28s/step
+step   4180/5978  epoch 1.40  loss 0.8027  switch 0.1765  duration 0.6262  lr 6.40e-06  1.29s/step
+step   4200/5978  epoch 1.41  loss 0.7903  switch 0.1810  duration 0.6093  lr 6.33e-06  1.30s/step
+step   4220/5978  epoch 1.41  loss 0.7955  switch 0.1843  duration 0.6112  lr 6.26e-06  1.30s/step
+step   4240/5978  epoch 1.42  loss 0.8100  switch 0.1916  duration 0.6184  lr 6.19e-06  1.27s/step
+step   4260/5978  epoch 1.43  loss 0.7738  switch 0.1764  duration 0.5974  lr 6.11e-06  1.29s/step
+step   4280/5978  epoch 1.43  loss 0.8270  switch 0.1926  duration 0.6344  lr 6.04e-06  1.31s/step
+step   4300/5978  epoch 1.44  loss 0.8353  switch 0.1908  duration 0.6445  lr 5.97e-06  1.35s/step
+step   4320/5978  epoch 1.45  loss 0.8295  switch 0.1992  duration 0.6303  lr 5.90e-06  1.32s/step
+step   4340/5978  epoch 1.45  loss 0.7853  switch 0.1799  duration 0.6054  lr 5.83e-06  1.31s/step
+step   4360/5978  epoch 1.46  loss 0.8267  switch 0.1946  duration 0.6321  lr 5.76e-06  1.28s/step
+step   4380/5978  epoch 1.47  loss 0.7929  switch 0.1868  duration 0.6061  lr 5.69e-06  1.29s/step
+step   4400/5978  epoch 1.47  loss 0.7812  switch 0.1746  duration 0.6066  lr 5.62e-06  1.29s/step
+step   4420/5978  epoch 1.48  loss 0.7925  switch 0.1865  duration 0.6060  lr 5.54e-06  1.30s/step
+step   4440/5978  epoch 1.49  loss 0.7944  switch 0.1913  duration 0.6031  lr 5.47e-06  1.33s/step
+step   4460/5978  epoch 1.49  loss 0.7949  switch 0.1867  duration 0.6082  lr 5.40e-06  1.31s/step
+step   4480/5978  epoch 1.50  loss 0.7755  switch 0.1797  duration 0.5958  lr 5.33e-06  1.28s/step
+step   4500/5978  epoch 1.51  loss 0.8046  switch 0.1931  duration 0.6116  lr 5.26e-06  1.33s/step
+  dev @ step 4500: loss 0.9641 (switch 0.2380, duration 0.7260), mean F1@0.5 0.7407, tuned 0.8018, sigma 0.0656, dur acc 0.7022
+step   4520/5978  epoch 1.51  loss 0.8010  switch 0.1936  duration 0.6074  lr 5.19e-06  1.31s/step
+step   4540/5978  epoch 1.52  loss 0.7904  switch 0.1823  duration 0.6081  lr 5.12e-06  1.32s/step
+step   4560/5978  epoch 1.53  loss 0.8070  switch 0.1903  duration 0.6167  lr 5.05e-06  1.29s/step
+step   4580/5978  epoch 1.53  loss 0.8062  switch 0.1894  duration 0.6169  lr 4.98e-06  1.27s/step
+step   4600/5978  epoch 1.54  loss 0.7500  switch 0.1762  duration 0.5738  lr 4.90e-06  1.31s/step
+step   4620/5978  epoch 1.55  loss 0.8061  switch 0.1919  duration 0.6142  lr 4.83e-06  1.32s/step
+step   4640/5978  epoch 1.55  loss 0.8218  switch 0.1865  duration 0.6353  lr 4.76e-06  1.27s/step
+step   4660/5978  epoch 1.56  loss 0.8245  switch 0.1909  duration 0.6335  lr 4.69e-06  1.32s/step
+step   4680/5978  epoch 1.57  loss 0.7942  switch 0.1802  duration 0.6140  lr 4.62e-06  1.27s/step
+step   4700/5978  epoch 1.57  loss 0.7927  switch 0.1798  duration 0.6129  lr 4.55e-06  1.31s/step
+step   4720/5978  epoch 1.58  loss 0.7974  switch 0.1806  duration 0.6168  lr 4.48e-06  1.28s/step
+step   4740/5978  epoch 1.59  loss 0.8088  switch 0.1833  duration 0.6255  lr 4.41e-06  1.32s/step
+step   4760/5978  epoch 1.59  loss 0.7798  switch 0.1783  duration 0.6015  lr 4.33e-06  1.30s/step
+step   4780/5978  epoch 1.60  loss 0.8124  switch 0.1834  duration 0.6290  lr 4.26e-06  1.31s/step
+step   4800/5978  epoch 1.61  loss 0.7889  switch 0.1829  duration 0.6060  lr 4.19e-06  1.28s/step
+step   4820/5978  epoch 1.61  loss 0.7732  switch 0.1796  duration 0.5935  lr 4.12e-06  1.29s/step
+step   4840/5978  epoch 1.62  loss 0.8212  switch 0.1980  duration 0.6231  lr 4.05e-06  1.29s/step
+step   4860/5978  epoch 1.63  loss 0.7744  switch 0.1740  duration 0.6004  lr 3.98e-06  1.29s/step
+step   4880/5978  epoch 1.63  loss 0.7913  switch 0.1846  duration 0.6067  lr 3.91e-06  1.30s/step
+step   4900/5978  epoch 1.64  loss 0.8018  switch 0.1812  duration 0.6206  lr 3.84e-06  1.27s/step
+step   4920/5978  epoch 1.65  loss 0.8046  switch 0.1929  duration 0.6116  lr 3.77e-06  1.31s/step
+step   4940/5978  epoch 1.65  loss 0.8090  switch 0.1947  duration 0.6143  lr 3.69e-06  1.31s/step
+step   4960/5978  epoch 1.66  loss 0.7696  switch 0.1724  duration 0.5972  lr 3.62e-06  1.30s/step
+step   4980/5978  epoch 1.67  loss 0.8091  switch 0.1838  duration 0.6253  lr 3.55e-06  1.27s/step
+step   5000/5978  epoch 1.67  loss 0.8401  switch 0.1952  duration 0.6449  lr 3.48e-06  1.31s/step
+  dev @ step 5000: loss 0.9498 (switch 0.2353, duration 0.7146), mean F1@0.5 0.7408, tuned 0.8033, sigma 0.0686, dur acc 0.7050
+step   5020/5978  epoch 1.68  loss 0.7769  switch 0.1817  duration 0.5952  lr 3.41e-06  1.30s/step
+step   5040/5978  epoch 1.69  loss 0.7862  switch 0.1743  duration 0.6119  lr 3.34e-06  1.31s/step
+step   5060/5978  epoch 1.69  loss 0.8247  switch 0.1889  duration 0.6357  lr 3.27e-06  1.28s/step
+step   5080/5978  epoch 1.70  loss 0.7926  switch 0.1886  duration 0.6040  lr 3.20e-06  1.29s/step
+step   5100/5978  epoch 1.71  loss 0.7989  switch 0.1829  duration 0.6160  lr 3.12e-06  1.27s/step
+step   5120/5978  epoch 1.71  loss 0.8092  switch 0.1874  duration 0.6218  lr 3.05e-06  1.29s/step
+step   5140/5978  epoch 1.72  loss 0.8174  switch 0.1916  duration 0.6257  lr 2.98e-06  1.27s/step
+step   5160/5978  epoch 1.73  loss 0.7850  switch 0.1854  duration 0.5996  lr 2.91e-06  1.27s/step
+step   5180/5978  epoch 1.73  loss 0.8025  switch 0.1900  duration 0.6125  lr 2.84e-06  1.28s/step
+step   5200/5978  epoch 1.74  loss 0.7908  switch 0.1793  duration 0.6115  lr 2.77e-06  1.30s/step
+step   5220/5978  epoch 1.75  loss 0.8017  switch 0.1755  duration 0.6262  lr 2.70e-06  1.30s/step
+step   5240/5978  epoch 1.75  loss 0.7755  switch 0.1798  duration 0.5957  lr 2.63e-06  1.32s/step
+step   5260/5978  epoch 1.76  loss 0.8121  switch 0.1854  duration 0.6267  lr 2.56e-06  1.30s/step
+step   5280/5978  epoch 1.77  loss 0.7794  switch 0.1861  duration 0.5932  lr 2.48e-06  1.28s/step
+step   5300/5978  epoch 1.77  loss 0.8084  switch 0.1877  duration 0.6206  lr 2.41e-06  1.33s/step
+step   5320/5978  epoch 1.78  loss 0.7911  switch 0.1823  duration 0.6088  lr 2.34e-06  1.31s/step
+step   5340/5978  epoch 1.79  loss 0.7803  switch 0.1741  duration 0.6062  lr 2.27e-06  1.30s/step
+step   5360/5978  epoch 1.79  loss 0.7617  switch 0.1697  duration 0.5921  lr 2.20e-06  1.30s/step
+step   5380/5978  epoch 1.80  loss 0.7738  switch 0.1791  duration 0.5947  lr 2.13e-06  1.31s/step
+step   5400/5978  epoch 1.81  loss 0.7838  switch 0.1816  duration 0.6023  lr 2.06e-06  1.29s/step
+step   5420/5978  epoch 1.81  loss 0.8044  switch 0.1888  duration 0.6156  lr 1.99e-06  1.31s/step
+step   5440/5978  epoch 1.82  loss 0.7942  switch 0.1823  duration 0.6119  lr 1.91e-06  1.29s/step
+step   5460/5978  epoch 1.83  loss 0.7797  switch 0.1759  duration 0.6038  lr 1.84e-06  1.27s/step
+step   5480/5978  epoch 1.83  loss 0.7927  switch 0.1788  duration 0.6139  lr 1.77e-06  1.32s/step
+step   5500/5978  epoch 1.84  loss 0.8097  switch 0.1930  duration 0.6167  lr 1.70e-06  1.29s/step
+  dev @ step 5500: loss 0.9537 (switch 0.2359, duration 0.7177), mean F1@0.5 0.7417, tuned 0.8029, sigma 0.0651, dur acc 0.7020
+step   5520/5978  epoch 1.85  loss 0.7584  switch 0.1720  duration 0.5865  lr 1.63e-06  1.29s/step
+step   5540/5978  epoch 1.85  loss 0.7930  switch 0.1739  duration 0.6191  lr 1.56e-06  1.28s/step
+step   5560/5978  epoch 1.86  loss 0.7977  switch 0.1877  duration 0.6100  lr 1.49e-06  1.30s/step
+step   5580/5978  epoch 1.87  loss 0.8011  switch 0.1891  duration 0.6120  lr 1.42e-06  1.30s/step
+step   5600/5978  epoch 1.87  loss 0.7844  switch 0.1787  duration 0.6056  lr 1.35e-06  1.29s/step
+step   5620/5978  epoch 1.88  loss 0.7752  switch 0.1710  duration 0.6042  lr 1.27e-06  1.27s/step
+step   5640/5978  epoch 1.89  loss 0.8223  switch 0.1972  duration 0.6251  lr 1.20e-06  1.31s/step
+step   5660/5978  epoch 1.89  loss 0.7874  switch 0.1830  duration 0.6044  lr 1.13e-06  1.30s/step
+step   5680/5978  epoch 1.90  loss 0.7852  switch 0.1835  duration 0.6017  lr 1.06e-06  1.31s/step
+step   5700/5978  epoch 1.91  loss 0.7853  switch 0.1811  duration 0.6042  lr 9.89e-07  1.28s/step
+step   5720/5978  epoch 1.91  loss 0.8071  switch 0.1914  duration 0.6157  lr 9.18e-07  1.31s/step
+step   5740/5978  epoch 1.92  loss 0.7873  switch 0.1877  duration 0.5995  lr 8.47e-07  1.31s/step
+step   5760/5978  epoch 1.93  loss 0.7939  switch 0.1798  duration 0.6141  lr 7.76e-07  1.27s/step
+step   5780/5978  epoch 1.93  loss 0.8068  switch 0.1878  duration 0.6190  lr 7.05e-07  1.31s/step
+step   5800/5978  epoch 1.94  loss 0.8096  switch 0.1930  duration 0.6166  lr 6.33e-07  1.31s/step
+step   5820/5978  epoch 1.95  loss 0.8070  switch 0.1862  duration 0.6208  lr 5.62e-07  1.31s/step
+step   5840/5978  epoch 1.95  loss 0.7904  switch 0.1826  duration 0.6077  lr 4.91e-07  1.29s/step
+step   5860/5978  epoch 1.96  loss 0.8064  switch 0.1823  duration 0.6241  lr 4.20e-07  1.29s/step
+step   5880/5978  epoch 1.97  loss 0.8053  switch 0.1855  duration 0.6198  lr 3.49e-07  1.30s/step
+step   5900/5978  epoch 1.98  loss 0.8306  switch 0.1938  duration 0.6369  lr 2.78e-07  1.29s/step
+step   5920/5978  epoch 1.98  loss 0.7860  switch 0.1862  duration 0.5998  lr 2.06e-07  1.30s/step
+step   5940/5978  epoch 1.99  loss 0.7987  switch 0.1821  duration 0.6167  lr 1.35e-07  1.30s/step
+step   5960/5978  epoch 2.00  loss 0.7818  switch 0.1771  duration 0.6047  lr 6.41e-08  1.33s/step
+  dev @ step 5975: loss 0.9522 (switch 0.2357, duration 0.7165), mean F1@0.5 0.7444, tuned 0.8036, sigma 0.0655, dur acc 0.7032
+training finished: 5975 steps in 134.4 min (1.35 s/step), 0 steps dropped for a non-finite loss, 3 fp16 steps skipped by GradScaler (final loss scale 32768), peak GPU memory [10.22, 0.0] GB
+
+# b_seed1: test split
+
+| pair | switch_rate_% | threshold | P | R | F1 | F1_at_0.5 | dur_acc | F1_macro_by_type |
+|---|---|---|---|---|---|---|---|---|
+| Arabic_eng | 12.94 | 0.85 | 0.8755 | 0.8201 | 0.8469 | 0.7796 | 0.7017 | 0.853 |
+| Can_Eng | 12.64 | 0.8 | 0.7414 | 0.6839 | 0.7115 | 0.6312 | 0.6583 | 0.7121 |
+| Chinese_eng | 10.62 | 0.85 | 0.8813 | 0.8312 | 0.8555 | 0.7893 | 0.7565 | 0.8622 |
+| French_eng | 11.04 | 0.9 | 0.92 | 0.8068 | 0.8597 | 0.8191 | 0.7485 | 0.8492 |
+| German_Eng | 11.68 | 0.85 | 0.8495 | 0.8038 | 0.826 | 0.7803 | 0.721 | 0.8282 |
+| German_French | 10.89 | 0.9 | 0.8756 | 0.7461 | 0.8057 | 0.7402 | 0.6771 | 0.8037 |
+| Hindi_eng | 23.72 | 0.8 | 0.6829 | 0.8012 | 0.7374 | 0.696 | 0.6293 | 0.7423 |
+| Italian_eng | 10.77 | 0.85 | 0.8621 | 0.8109 | 0.8357 | 0.778 | 0.7411 | 0.8332 |
+| Japanese_eng | 8.56 | 0.85 | 0.9111 | 0.8723 | 0.8913 | 0.8385 | 0.8415 | 0.8931 |
+| Korean_eng | 14.02 | 0.9 | 0.9339 | 0.8635 | 0.8973 | 0.8389 | 0.6982 | 0.9013 |
+| Malay_eng | 15.59 | 0.8 | 0.7427 | 0.7185 | 0.7304 | 0.6517 | 0.6335 | 0.7399 |
+| Philippines_eng | 20.33 | 0.75 | 0.6023 | 0.7733 | 0.6772 | 0.6255 | 0.6089 | 0.6799 |
+| Russian_eng | 12.76 | 0.85 | 0.8477 | 0.7775 | 0.8111 | 0.7366 | 0.685 | 0.806 |
+| Spanish_eng | 12.05 | 0.85 | 0.8498 | 0.7958 | 0.8219 | 0.7587 | 0.7142 | 0.8235 |
+| Vietnamese_eng | 11.18 | 0.85 | 0.8335 | 0.7652 | 0.7978 | 0.7288 | 0.7492 | 0.8051 |
+
+Mean Anticipatory F1 = 0.8070, sigma = 0.0633 (min 0.677 Philippines_eng, max 0.897 Korean_eng); mean F1 at threshold 0.5 = 0.7462; duration accuracy at true switches = 0.7043; macro F1 by switch type = 0.8088.
+
+wrote /kaggle/working/runs/b_seed1/summary.json

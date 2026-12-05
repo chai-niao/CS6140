@@ -1,6 +1,8 @@
 """Kaggle kernel (script) that trains and evaluates the Update 2 models on the free T4 x2 GPUs.
 
 Generated from kaggle/run_kaggle_template.py by kaggle/stage.py; RUNS below is filled from a plan file.
+A run may list "evals": extra evaluate.py arguments (e.g. ["--attention", "causal"] or ["--save_predictions", "1"]),
+each run on the test split after training and before the checkpoint is deleted.
 Inputs (private Kaggle datasets):
     /kaggle/input/switchlingua-processed     <pair>__{train,dev,test}.jsonl written by update1/split.py
     /kaggle/input/cs6140-update2-code        code.zip with update1/ and update2/ (or the unzipped folders)
@@ -90,6 +92,10 @@ def main() -> None:
         if STREAMING_CHECK and (out_dir / "model.pt").exists():
             sh([sys.executable, "evaluate.py", "--run_dir", str(out_dir), "--split", "test", "--max_convs", "20",
                 "--streaming_check", str(STREAMING_CHECK)], cwd=CODE_DIR / "update2")
+        for extra in run.get("evals", []):
+            if (out_dir / "model.pt").exists():
+                sh([sys.executable, "evaluate.py", "--run_dir", str(out_dir), "--split", "test"] + extra,
+                   cwd=CODE_DIR / "update2")
         if not KEEP_CHECKPOINTS and (out_dir / "model.pt").exists():
             (out_dir / "model.pt").unlink()
         summaries.append(json.loads((out_dir / "summary.json").read_text()))

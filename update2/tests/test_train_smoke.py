@@ -67,3 +67,33 @@ def test_bidirectional_run_evaluated_with_the_causal_mask(tmp_path):
     saved = json.loads((tmp_path / "eval_causal.json").read_text())
     assert saved["trained_attention"] == "bidirectional" and saved["eval_attention"] == "causal"
     assert 0 <= res["summary"]["mean_F1"] <= 1
+
+
+def test_punctuation_ablation_and_saved_predictions(tmp_path):
+    """--strip_punct reaches training and evaluation; --save_predictions writes one row per scored word."""
+    import csv
+    import gzip
+
+    import train
+    import evaluate
+    from data import load_convs
+
+    try:
+        train.main([
+            "--tiny", "--model", "xlmr", "--strip_punct", "1", "--pairs", "Spanish_eng", "Hindi_eng",
+            "--max_train_convs", "20", "--max_dev_convs", "10", "--max_test_convs", "10",
+            "--epochs", "1", "--max_steps", "2", "--batch_size", "4", "--eval_every", "2", "--log_every", "1",
+            "--device", "cpu", "--out_dir", str(tmp_path), "--run_name", "smoke_nopunct",
+        ])
+    except OSError as e:
+        pytest.skip(f"tokenizer not available: {e}")
+    assert json.loads((tmp_path / "config.json").read_text())["strip_punct"] == 1
+    assert "punctuation ablation" in (tmp_path / "train.log").read_text()
+    evaluate.main(["--run_dir", str(tmp_path), "--split", "test", "--max_convs", "5", "--device", "cpu",
+                   "--pairs", "Spanish_eng", "Hindi_eng", "--save_predictions", "1"])
+    with gzip.open(tmp_path / "test_predictions.csv.gz", "rt", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    convs = load_convs(DEFAULT_DATA_DIR, "test", ["Spanish_eng", "Hindi_eng"], 5)
+    assert len(rows) == sum(sum(1 for y in c["y_sw"] if y >= 0) for c in convs)
+    by_id = {c["conv_id"]: c for c in convs}
+    assert all(by_id[r["conv_id"]]["y_sw"][int(r["word_idx"])] == int(r["y_sw"]) for r in rows)

@@ -1,0 +1,85 @@
+{
+  "schema": "cs6140-team9-performance/1",
+  "split": "test (80/10/10 by conversation; duplicates removed from evaluation: 7 dev conversations that also occur in train and 8 test conversations that also occur in train or dev)",
+  "n_pairs": 15,
+  "final_performance": {
+    "baseline": {
+      "anticipatory_f1": {
+        "mean": 0.6441
+      },
+      "duration_accuracy": {
+        "mean": 0.6169
+      },
+      "sigma_universality": {
+        "mean": 0.0681
+      }
+    },
+    "model_a_xlmr": {
+      "anticipatory_f1": {
+        "mean": 0.7838,
+        "std_over_seeds": 0.0007,
+        "per_seed": {
+          "42": 0.7839,
+          "1": 0.7831,
+          "2": 0.7844
+        }
+      },
+      "duration_accuracy": {
+        "mean": 0.694,
+        "std_over_seeds": 0.0007
+      },
+      "sigma_universality": {
+        "mean": 0.0697,
+        "std_over_seeds": 0.0001,
+        "per_seed": {
+          "42": 0.0697,
+          "1": 0.0698,
+          "2": 0.0697
+        }
+      }
+    },
+    "model_b_qwen": {
+      "anticipatory_f1": {
+        "mean": 0.8071,
+        "std_over_seeds": 0.0005,
+        "per_seed": {
+          "42": 0.8067,
+          "1": 0.807,
+          "2": 0.8077
+        }
+      },
+      "duration_accuracy": {
+        "mean": 0.7041,
+        "std_over_seeds": 0.0002
+      },
+      "sigma_universality": {
+        "mean": 0.0629,
+        "std_over_seeds": 0.0005,
+        "per_seed": {
+          "42": 0.0629,
+          "1": 0.0633,
+          "2": 0.0624
+        }
+      }
+    }
+  },
+  "lowest_variance_model": "model_b_qwen",
+  "sigma_by_model": {
+    "baseline": 0.0681,
+    "model_a_xlmr": 0.0697,
+    "model_b_qwen": 0.0629
+  },
+  "multitask": {
+    "switch_f1_cost_of_duration_head_all_data": 0.0044,
+    "switch_f1_cost_of_duration_head_subset": 0.0194,
+    "duration_accuracy_duration_only_subset": 0.6571,
+    "duration_accuracy_multitask_subset": 0.6611,
+    "duration_accuracy_majority_bin": 0.5009
+  },
+  "files": {
+    "baseline": "baseline.json",
+    "model_a_xlmr": "model_a_xlmr.json",
+    "model_b_qwen": "model_b_qwen.json",
+    "ablations": "ablations.json"
+  }
+}

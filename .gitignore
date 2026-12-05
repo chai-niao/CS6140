@@ -1,3 +1,8 @@
 data/
 .DS_Store
 __pycache__/
+# Presentation files stay out of the repository: the final deck quotes test sentences of the gated SwitchLingua data
+/*.pptx
+/Update2_Presentation_Script.*
+# local launcher config of the demo preview
+.claude/

@@ -1,0 +1,798 @@
+[{"stream_name":"stdout","time":1.285381028,"data":"GPU: Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":1.285438107,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":1.285445106,"data":"$ /usr/bin/python3 -m pip install -q wordfreq jieba pycantonese fugashi unidic-lite sentencepiece protobuf\n"}
+,{"stream_name":"stdout","time":36.454691658,"data":"code: ['batching.py', 'data.py', 'dedup.py', 'duplicates.json', 'engine.py', 'evaluate.py', 'losses.py', 'metrics.py', 'model.py', 'plots.py', 'pytest.ini', 'requirements.txt', 'setup_path.py', 'tests', 'train.py']\n"}
+,{"stream_name":"stdout","time":36.455342792,"data":"data dir: /kaggle/input/switchlingua-processed files: 45\n"}
+,{"stream_name":"stdout","time":36.455568134,"data":"\n"}
+,{"stream_name":"stdout","time":36.45559218,"data":"===== run b_seed1  (1 min elapsed) =====\n"}
+,{"stream_name":"stdout","time":36.455598701,"data":"$ /usr/bin/python3 train.py --data_dir /kaggle/input/switchlingua-processed --out_dir /kaggle/working/runs/b_seed1 --run_name b_seed1 --model qwen --epochs 2 --batch_size 4 --grad_accum 8 --data_parallel 0 --eval_every 500 --time_budget_min 150 --seed 1\n"}
+,{"stream_name":"stdout","time":54.280529238,"data":"== train.py  2026-12-03 06:46:53  out_dir = /kaggle/working/runs/b_seed1\n"}
+,{"stream_name":"stdout","time":54.280558203,"data":"device cuda, mixed precision torch.float16, torch 2.11.0+cu130\n"}
+,{"stream_name":"stderr","time":54.963731737,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":69.932669212,"data":"15 pairs: Arabic_eng Hindi_eng Korean_eng Russian_eng Chinese_eng Can_Eng Japanese_eng Spanish_eng French_eng German_Eng Italian_eng Malay_eng Philippines_eng Vietnamese_eng German_French\n"}
+,{"stream_name":"stdout","time":69.932931813,"data":"conversations: train 95,038, dev 11,871 (periodic eval on 1,500), test 11,874; dev and test exclude 7 and 8 conversations that duplicate an earlier split\n"}
+,{"stream_name":"stdout","time":70.153692036,"data":"training positions 5,217,388, switches 686,584 (13.2%), duration bins [234079, 156222, 296283]\n"}
+,{"stream_name":"stdout","time":104.053027514,"data":"95,630 training windows of \u003c= 256 subwords, 23,908 batches per epoch (tokenized in 34s)\n"}
+,{"stream_name":"stderr","time":119.911105533,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights:  89%|████████▉ | 258/290 [00:00\u003c00:00, 2540.09it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 2626.78it/s]\n"}
+,{"stream_name":"stdout","time":121.315613085,"data":"Qwen/Qwen2.5-0.5B (Qwen2Model, causal by construction), 24 layers, hidden 896, 494.0M parameters, 494.0M trainable\n"}
+,{"stream_name":"stdout","time":121.315879474,"data":"L = 1 * CE_switch + 1 * CE_duration, ignore_index = -1, switch class weights [1.0, 6.599052906036377], duration class weights [0.9777098298072815, 1.4649749994277954, 0.7724416851997375]\n"}
+,{"stream_name":"stdout","time":121.320213286,"data":"5,978 optimizer steps (2 epochs x 2,989), warmup 358, lr 2e-05, head lr 0.0001, batch 4 x accumulation 8\n"}
+,{"stream_name":"stdout","time":126.00429299,"data":"fp16 gradient overflow at step 1; GradScaler skipped the update (loss scale now 32768), 1 so far\n"}
+,{"stream_name":"stdout","time":150.094952942,"data":"step     20/5978  epoch 0.01  loss 1.8186  switch 0.7108  duration 1.1078  lr 1.12e-06  1.42s/step\n"}
+,{"stream_name":"stdout","time":175.892993788,"data":"step     40/5978  epoch 0.01  loss 1.6435  switch 0.6190  duration 1.0245  lr 2.23e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":197.67173668,"data":"fp16 gradient overflow at step 56; GradScaler skipped the update (loss scale now 16384), 2 so far\n"}
+,{"stream_name":"stdout","time":202.692816802,"data":"step     60/5978  epoch 0.02  loss 1.4282  switch 0.4758  duration 0.9524  lr 3.35e-06  1.34s/step\n"}
+,{"stream_name":"stdout","time":229.016158367,"data":"step     80/5978  epoch 0.03  loss 1.3280  switch 0.4192  duration 0.9088  lr 4.47e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":254.765745521,"data":"step    100/5978  epoch 0.03  loss 1.2284  switch 0.3642  duration 0.8641  lr 5.59e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":280.876314768,"data":"step    120/5978  epoch 0.04  loss 1.1913  switch 0.3487  duration 0.8426  lr 6.70e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":307.533946169,"data":"step    140/5978  epoch 0.05  loss 1.1585  switch 0.3266  duration 0.8319  lr 7.82e-06  1.33s/step\n"}
+,{"stream_name":"stdout","time":334.179337701,"data":"step    160/5978  epoch 0.05  loss 1.1274  switch 0.3151  duration 0.8123  lr 8.94e-06  1.33s/step\n"}
+,{"stream_name":"stdout","time":361.1083456,"data":"step    180/5978  epoch 0.06  loss 1.1307  switch 0.3124  duration 0.8184  lr 1.01e-05  1.35s/step\n"}
+,{"stream_name":"stdout","time":387.489137893,"data":"step    200/5978  epoch 0.07  loss 1.0634  switch 0.2831  duration 0.7803  lr 1.12e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":413.784176527,"data":"step    220/5978  epoch 0.07  loss 1.1182  switch 0.3115  duration 0.8067  lr 1.23e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":439.884133107,"data":"step    240/5978  epoch 0.08  loss 1.1011  switch 0.2959  duration 0.8052  lr 1.34e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":466.05246813,"data":"step    260/5978  epoch 0.09  loss 1.1113  switch 0.2926  duration 0.8187  lr 1.45e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":492.40832538,"data":"step    280/5978  epoch 0.09  loss 1.0830  switch 0.2872  duration 0.7958  lr 1.56e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":518.359669183,"data":"step    300/5978  epoch 0.10  loss 1.0612  switch 0.2795  duration 0.7817  lr 1.68e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":544.567640999,"data":"step    320/5978  epoch 0.11  loss 1.0748  switch 0.2875  duration 0.7873  lr 1.79e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":571.100462637,"data":"step    340/5978  epoch 0.11  loss 1.0749  switch 0.2842  duration 0.7907  lr 1.90e-05  1.33s/step\n"}
+,{"stream_name":"stdout","time":596.954141388,"data":"step    360/5978  epoch 0.12  loss 1.0439  switch 0.2656  duration 0.7783  lr 2.00e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":622.632848834,"data":"step    380/5978  epoch 0.13  loss 1.0102  switch 0.2642  duration 0.7460  lr 1.99e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":648.555446555,"data":"step    400/5978  epoch 0.13  loss 1.0434  switch 0.2751  duration 0.7684  lr 1.99e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":674.755019617,"data":"step    420/5978  epoch 0.14  loss 1.0569  switch 0.2694  duration 0.7876  lr 1.98e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":700.731680216,"data":"step    440/5978  epoch 0.15  loss 1.0002  switch 0.2570  duration 0.7432  lr 1.97e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":727.438280994,"data":"step    460/5978  epoch 0.15  loss 1.0627  switch 0.2795  duration 0.7832  lr 1.96e-05  1.33s/step\n"}
+,{"stream_name":"stdout","time":754.012945836,"data":"step    480/5978  epoch 0.16  loss 1.0222  switch 0.2519  duration 0.7703  lr 1.96e-05  1.33s/step\n"}
+,{"stream_name":"stdout","time":780.146668116,"data":"step    500/5978  epoch 0.17  loss 1.0236  switch 0.2614  duration 0.7621  lr 1.95e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":802.370443462,"data":"  dev @ step 500: loss 1.0260 (switch 0.2655, duration 0.7605), mean F1@0.5 0.6779, tuned 0.7774, sigma 0.0715, dur acc 0.6700\n"}
+,{"stream_name":"stdout","time":829.202374507,"data":"step    520/5978  epoch 0.17  loss 1.0312  switch 0.2655  duration 0.7657  lr 1.94e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":855.728899203,"data":"step    540/5978  epoch 0.18  loss 1.0479  switch 0.2722  duration 0.7757  lr 1.94e-05  1.33s/step\n"}
+,{"stream_name":"stdout","time":881.217945146,"data":"step    560/5978  epoch 0.19  loss 1.0558  switch 0.2673  duration 0.7885  lr 1.93e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":907.325981746,"data":"step    580/5978  epoch 0.19  loss 0.9982  switch 0.2519  duration 0.7463  lr 1.92e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":933.258061797,"data":"step    600/5978  epoch 0.20  loss 1.0014  switch 0.2533  duration 0.7481  lr 1.91e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":958.694358374,"data":"step    620/5978  epoch 0.21  loss 1.0043  switch 0.2591  duration 0.7452  lr 1.91e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":985.15752997,"data":"step    640/5978  epoch 0.21  loss 1.0388  switch 0.2700  duration 0.7688  lr 1.90e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":1011.14700905,"data":"step    660/5978  epoch 0.22  loss 1.0317  switch 0.2601  duration 0.7716  lr 1.89e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":1037.302518715,"data":"step    680/5978  epoch 0.23  loss 1.0181  switch 0.2545  duration 0.7636  lr 1.89e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":1063.299432929,"data":"step    700/5978  epoch 0.23  loss 1.0050  switch 0.2590  duration 0.7460  lr 1.88e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":1083.025708588,"data":"fp16 gradient overflow at step 714; GradScaler skipped the update (loss scale now 8192), 3 so far\n"}
+,{"stream_name":"stdout","time":1090.659627296,"data":"step    720/5978  epoch 0.24  loss 0.9848  switch 0.2474  duration 0.7374  lr 1.87e-05  1.37s/step\n"}
+,{"stream_name":"stdout","time":1116.912001994,"data":"step    740/5978  epoch 0.25  loss 1.0323  switch 0.2673  duration 0.7650  lr 1.86e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":1143.138899115,"data":"step    760/5978  epoch 0.26  loss 0.9874  switch 0.2525  duration 0.7349  lr 1.86e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":1169.237296862,"data":"step    780/5978  epoch 0.26  loss 0.9681  switch 0.2452  duration 0.7229  lr 1.85e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":1195.268868365,"data":"step    800/5978  epoch 0.27  loss 0.9863  switch 0.2439  duration 0.7423  lr 1.84e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":1220.824281631,"data":"step    820/5978  epoch 0.28  loss 0.9778  switch 0.2482  duration 0.7296  lr 1.84e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":1246.680227536,"data":"step    840/5978  epoch 0.28  loss 1.0368  switch 0.2651  duration 0.7716  lr 1.83e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":1273.652656917,"data":"step    860/5978  epoch 0.29  loss 1.0062  switch 0.2491  duration 0.7572  lr 1.82e-05  1.35s/step\n"}
+,{"stream_name":"stdout","time":1299.698384647,"data":"step    880/5978  epoch 0.30  loss 0.9715  switch 0.2450  duration 0.7265  lr 1.81e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":1326.223085591,"data":"step    900/5978  epoch 0.30  loss 1.0184  switch 0.2553  duration 0.7631  lr 1.81e-05  1.33s/step\n"}
+,{"stream_name":"stdout","time":1352.032010471,"data":"step    920/5978  epoch 0.31  loss 1.0139  switch 0.2621  duration 0.7518  lr 1.80e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":1378.748471617,"data":"step    940/5978  epoch 0.32  loss 0.9820  switch 0.2452  duration 0.7368  lr 1.79e-05  1.34s/step\n"}
+,{"stream_name":"stdout","time":1404.74713425,"data":"step    960/5978  epoch 0.32  loss 1.0180  switch 0.2563  duration 0.7617  lr 1.79e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":1430.430019146,"data":"step    980/5978  epoch 0.33  loss 0.9877  switch 0.2497  duration 0.7379  lr 1.78e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":1456.584838485,"data":"step   1000/5978  epoch 0.34  loss 1.0130  switch 0.2572  duration 0.7558  lr 1.77e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":1478.854279541,"data":"  dev @ step 1000: loss 0.9792 (switch 0.2491, duration 0.7301), mean F1@0.5 0.7248, tuned 0.7887, sigma 0.0722, dur acc 0.7067\n"}
+,{"stream_name":"stdout","time":1506.021488161,"data":"step   1020/5978  epoch 0.34  loss 0.9797  switch 0.2400  duration 0.7396  lr 1.76e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":1531.387718574,"data":"step   1040/5978  epoch 0.35  loss 0.9870  switch 0.2415  duration 0.7455  lr 1.76e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":1557.34513029,"data":"step   1060/5978  epoch 0.36  loss 0.9835  switch 0.2466  duration 0.7369  lr 1.75e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":1583.357346382,"data":"step   1080/5978  epoch 0.36  loss 0.9724  switch 0.2437  duration 0.7287  lr 1.74e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":1609.659315903,"data":"step   1100/5978  epoch 0.37  loss 0.9851  switch 0.2361  duration 0.7490  lr 1.74e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":1635.785595959,"data":"step   1120/5978  epoch 0.38  loss 0.9834  switch 0.2445  duration 0.7389  lr 1.73e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":1662.146596489,"data":"step   1140/5978  epoch 0.38  loss 0.9956  switch 0.2464  duration 0.7492  lr 1.72e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":1688.259507669,"data":"step   1160/5978  epoch 0.39  loss 0.9816  switch 0.2488  duration 0.7327  lr 1.71e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":1714.014108497,"data":"step   1180/5978  epoch 0.40  loss 0.9821  switch 0.2444  duration 0.7377  lr 1.71e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":1740.225342453,"data":"step   1200/5978  epoch 0.40  loss 0.9995  switch 0.2474  duration 0.7522  lr 1.70e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":1766.372473709,"data":"step   1220/5978  epoch 0.41  loss 0.9650  switch 0.2420  duration 0.7230  lr 1.69e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":1793.08471417,"data":"step   1240/5978  epoch 0.42  loss 0.9717  switch 0.2367  duration 0.7350  lr 1.69e-05  1.34s/step\n"}
+,{"stream_name":"stdout","time":1818.821245233,"data":"step   1260/5978  epoch 0.42  loss 0.9554  switch 0.2340  duration 0.7214  lr 1.68e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":1844.886461877,"data":"step   1280/5978  epoch 0.43  loss 0.9702  switch 0.2374  duration 0.7328  lr 1.67e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":1871.013000164,"data":"step   1300/5978  epoch 0.44  loss 0.9721  switch 0.2400  duration 0.7321  lr 1.66e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":1896.673281841,"data":"step   1320/5978  epoch 0.44  loss 0.9487  switch 0.2325  duration 0.7162  lr 1.66e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":1922.594710326,"data":"step   1340/5978  epoch 0.45  loss 0.9797  switch 0.2397  duration 0.7400  lr 1.65e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":1948.422264867,"data":"step   1360/5978  epoch 0.46  loss 0.9659  switch 0.2474  duration 0.7185  lr 1.64e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":1974.142843698,"data":"step   1380/5978  epoch 0.46  loss 0.9951  switch 0.2446  duration 0.7505  lr 1.64e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":2000.060406266,"data":"step   1400/5978  epoch 0.47  loss 0.9677  switch 0.2335  duration 0.7342  lr 1.63e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":2026.199828427,"data":"step   1420/5978  epoch 0.48  loss 0.9748  switch 0.2377  duration 0.7370  lr 1.62e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":2052.364707702,"data":"step   1440/5978  epoch 0.48  loss 0.9669  switch 0.2429  duration 0.7240  lr 1.61e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":2078.306336743,"data":"step   1460/5978  epoch 0.49  loss 0.9567  switch 0.2410  duration 0.7157  lr 1.61e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":2104.480869353,"data":"step   1480/5978  epoch 0.50  loss 0.9758  switch 0.2378  duration 0.7380  lr 1.60e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":2130.887558128,"data":"step   1500/5978  epoch 0.50  loss 0.9582  switch 0.2437  duration 0.7145  lr 1.59e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":2153.166622751,"data":"  dev @ step 1500: loss 0.9630 (switch 0.2413, duration 0.7217), mean F1@0.5 0.7280, tuned 0.7939, sigma 0.0751, dur acc 0.6998\n"}
+,{"stream_name":"stdout","time":2180.534627319,"data":"step   1520/5978  epoch 0.51  loss 0.9350  switch 0.2256  duration 0.7094  lr 1.59e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":2206.702054301,"data":"step   1540/5978  epoch 0.52  loss 0.9678  switch 0.2385  duration 0.7294  lr 1.58e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":2232.833368585,"data":"step   1560/5978  epoch 0.52  loss 0.9724  switch 0.2386  duration 0.7338  lr 1.57e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":2258.272147494,"data":"step   1580/5978  epoch 0.53  loss 0.9636  switch 0.2321  duration 0.7314  lr 1.57e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":2283.989830091,"data":"step   1600/5978  epoch 0.54  loss 0.9772  switch 0.2469  duration 0.7303  lr 1.56e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":2309.823550183,"data":"step   1620/5978  epoch 0.54  loss 0.9160  switch 0.2107  duration 0.7054  lr 1.55e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":2336.137047186,"data":"step   1640/5978  epoch 0.55  loss 0.9523  switch 0.2361  duration 0.7162  lr 1.54e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":2361.416863949,"data":"step   1660/5978  epoch 0.56  loss 0.9342  switch 0.2302  duration 0.7040  lr 1.54e-05  1.26s/step\n"}
+,{"stream_name":"stdout","time":2387.104694803,"data":"step   1680/5978  epoch 0.56  loss 0.9597  switch 0.2361  duration 0.7235  lr 1.53e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":2412.580914684,"data":"step   1700/5978  epoch 0.57  loss 0.9701  switch 0.2354  duration 0.7346  lr 1.52e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":2439.117186632,"data":"step   1720/5978  epoch 0.58  loss 0.9552  switch 0.2422  duration 0.7130  lr 1.52e-05  1.33s/step\n"}
+,{"stream_name":"stdout","time":2465.525683633,"data":"step   1740/5978  epoch 0.58  loss 0.9531  switch 0.2320  duration 0.7211  lr 1.51e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":2491.533460947,"data":"step   1760/5978  epoch 0.59  loss 0.9710  switch 0.2368  duration 0.7343  lr 1.50e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":2517.710088114,"data":"step   1780/5978  epoch 0.60  loss 0.9618  switch 0.2379  duration 0.7239  lr 1.49e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":2543.935073631,"data":"step   1800/5978  epoch 0.60  loss 0.9422  switch 0.2308  duration 0.7113  lr 1.49e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":2570.028348165,"data":"step   1820/5978  epoch 0.61  loss 0.9461  switch 0.2317  duration 0.7143  lr 1.48e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":2595.984218571,"data":"step   1840/5978  epoch 0.62  loss 0.9737  switch 0.2490  duration 0.7247  lr 1.47e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":2621.549806462,"data":"step   1860/5978  epoch 0.62  loss 0.9444  switch 0.2299  duration 0.7145  lr 1.47e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":2647.879673445,"data":"step   1880/5978  epoch 0.63  loss 0.9455  switch 0.2272  duration 0.7183  lr 1.46e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":2673.765036472,"data":"step   1900/5978  epoch 0.64  loss 0.9462  switch 0.2265  duration 0.7197  lr 1.45e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":2699.113157377,"data":"step   1920/5978  epoch 0.64  loss 0.9413  switch 0.2299  duration 0.7114  lr 1.44e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":2724.76110915,"data":"step   1940/5978  epoch 0.65  loss 0.9411  switch 0.2305  duration 0.7106  lr 1.44e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":2750.460350765,"data":"step   1960/5978  epoch 0.66  loss 0.9723  switch 0.2376  duration 0.7347  lr 1.43e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":2776.182462498,"data":"step   1980/5978  epoch 0.66  loss 0.9454  switch 0.2283  duration 0.7170  lr 1.42e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":2802.296597645,"data":"step   2000/5978  epoch 0.67  loss 0.9373  switch 0.2301  duration 0.7072  lr 1.42e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":2824.56165996,"data":"  dev @ step 2000: loss 0.9493 (switch 0.2357, duration 0.7136), mean F1@0.5 0.7477, tuned 0.7967, sigma 0.0675, dur acc 0.7098\n"}
+,{"stream_name":"stdout","time":2852.265201041,"data":"step   2020/5978  epoch 0.68  loss 0.9553  switch 0.2363  duration 0.7190  lr 1.41e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":2878.26563474,"data":"step   2040/5978  epoch 0.68  loss 0.9682  switch 0.2383  duration 0.7299  lr 1.40e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":2904.188110142,"data":"step   2060/5978  epoch 0.69  loss 0.9508  switch 0.2331  duration 0.7177  lr 1.39e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":2930.547690726,"data":"step   2080/5978  epoch 0.70  loss 0.9497  switch 0.2282  duration 0.7215  lr 1.39e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":2956.256478145,"data":"step   2100/5978  epoch 0.70  loss 0.9492  switch 0.2296  duration 0.7196  lr 1.38e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":2981.91902388,"data":"step   2120/5978  epoch 0.71  loss 0.9445  switch 0.2234  duration 0.7210  lr 1.37e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":3008.112356576,"data":"step   2140/5978  epoch 0.72  loss 0.9727  switch 0.2344  duration 0.7383  lr 1.37e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":3034.29564535,"data":"step   2160/5978  epoch 0.72  loss 0.9305  switch 0.2250  duration 0.7055  lr 1.36e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":3060.409795569,"data":"step   2180/5978  epoch 0.73  loss 0.9608  switch 0.2399  duration 0.7210  lr 1.35e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":3086.27680296,"data":"step   2200/5978  epoch 0.74  loss 0.9488  switch 0.2369  duration 0.7119  lr 1.34e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":3112.491567575,"data":"step   2220/5978  epoch 0.74  loss 0.9608  switch 0.2330  duration 0.7279  lr 1.34e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":3138.899739425,"data":"step   2240/5978  epoch 0.75  loss 0.9439  switch 0.2280  duration 0.7159  lr 1.33e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":3164.870689078,"data":"step   2260/5978  epoch 0.76  loss 0.9506  switch 0.2252  duration 0.7254  lr 1.32e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":3191.061853276,"data":"step   2280/5978  epoch 0.76  loss 0.9506  switch 0.2326  duration 0.7180  lr 1.32e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":3216.916878431,"data":"step   2300/5978  epoch 0.77  loss 0.9643  switch 0.2340  duration 0.7304  lr 1.31e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":3242.488936376,"data":"step   2320/5978  epoch 0.78  loss 0.9337  switch 0.2286  duration 0.7050  lr 1.30e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":3269.000930148,"data":"step   2340/5978  epoch 0.78  loss 0.9846  switch 0.2434  duration 0.7412  lr 1.29e-05  1.33s/step\n"}
+,{"stream_name":"stdout","time":3295.059341602,"data":"step   2360/5978  epoch 0.79  loss 0.9484  switch 0.2369  duration 0.7115  lr 1.29e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":3321.044539298,"data":"step   2380/5978  epoch 0.80  loss 0.9531  switch 0.2349  duration 0.7182  lr 1.28e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":3346.510503302,"data":"step   2400/5978  epoch 0.80  loss 0.9285  switch 0.2179  duration 0.7106  lr 1.27e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":3372.513648222,"data":"step   2420/5978  epoch 0.81  loss 0.9173  switch 0.2187  duration 0.6986  lr 1.27e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":3398.017355117,"data":"step   2440/5978  epoch 0.82  loss 0.9348  switch 0.2208  duration 0.7140  lr 1.26e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":3423.845787266,"data":"step   2460/5978  epoch 0.82  loss 0.9738  switch 0.2374  duration 0.7365  lr 1.25e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":3449.547074622,"data":"step   2480/5978  epoch 0.83  loss 0.8806  switch 0.2123  duration 0.6683  lr 1.24e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":3474.913154476,"data":"step   2500/5978  epoch 0.84  loss 0.9698  switch 0.2418  duration 0.7279  lr 1.24e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":3497.159590857,"data":"  dev @ step 2500: loss 0.9446 (switch 0.2324, duration 0.7122), mean F1@0.5 0.7386, tuned 0.7996, sigma 0.0662, dur acc 0.6852\n"}
+,{"stream_name":"stdout","time":3524.432796069,"data":"step   2520/5978  epoch 0.84  loss 0.9406  switch 0.2266  duration 0.7140  lr 1.23e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":3549.883049246,"data":"step   2540/5978  epoch 0.85  loss 0.9697  switch 0.2392  duration 0.7305  lr 1.22e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":3575.842399426,"data":"step   2560/5978  epoch 0.86  loss 0.9233  switch 0.2259  duration 0.6973  lr 1.22e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":3602.012068172,"data":"step   2580/5978  epoch 0.86  loss 0.9253  switch 0.2245  duration 0.7007  lr 1.21e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":3627.865745814,"data":"step   2600/5978  epoch 0.87  loss 0.9339  switch 0.2243  duration 0.7097  lr 1.20e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":3653.880651626,"data":"step   2620/5978  epoch 0.88  loss 0.9556  switch 0.2332  duration 0.7224  lr 1.20e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":3679.779663407,"data":"step   2640/5978  epoch 0.88  loss 0.9594  switch 0.2327  duration 0.7266  lr 1.19e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":3705.85921623,"data":"step   2660/5978  epoch 0.89  loss 0.9026  switch 0.2183  duration 0.6844  lr 1.18e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":3731.985665521,"data":"step   2680/5978  epoch 0.90  loss 0.9549  switch 0.2379  duration 0.7170  lr 1.17e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":3758.342747419,"data":"step   2700/5978  epoch 0.90  loss 0.9555  switch 0.2334  duration 0.7220  lr 1.17e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":3784.021498717,"data":"step   2720/5978  epoch 0.91  loss 0.9502  switch 0.2340  duration 0.7162  lr 1.16e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":3810.06322813,"data":"step   2740/5978  epoch 0.92  loss 0.9549  switch 0.2288  duration 0.7261  lr 1.15e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":3836.235779728,"data":"step   2760/5978  epoch 0.92  loss 0.9378  switch 0.2267  duration 0.7111  lr 1.15e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":3861.614187964,"data":"step   2780/5978  epoch 0.93  loss 0.9072  switch 0.2100  duration 0.6972  lr 1.14e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":3887.919943665,"data":"step   2800/5978  epoch 0.94  loss 0.9339  switch 0.2244  duration 0.7095  lr 1.13e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":3913.407816224,"data":"step   2820/5978  epoch 0.94  loss 0.9452  switch 0.2320  duration 0.7132  lr 1.12e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":3938.658120136,"data":"step   2840/5978  epoch 0.95  loss 0.9330  switch 0.2242  duration 0.7088  lr 1.12e-05  1.26s/step\n"}
+,{"stream_name":"stdout","time":3964.673189311,"data":"step   2860/5978  epoch 0.96  loss 0.9334  switch 0.2263  duration 0.7071  lr 1.11e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":3990.737785322,"data":"step   2880/5978  epoch 0.96  loss 0.9307  switch 0.2229  duration 0.7077  lr 1.10e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":4016.702836449,"data":"step   2900/5978  epoch 0.97  loss 0.9063  switch 0.2134  duration 0.6928  lr 1.10e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":4042.14278045,"data":"step   2920/5978  epoch 0.98  loss 0.9304  switch 0.2223  duration 0.7081  lr 1.09e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":4067.440487286,"data":"step   2940/5978  epoch 0.98  loss 0.9403  switch 0.2305  duration 0.7098  lr 1.08e-05  1.26s/step\n"}
+,{"stream_name":"stdout","time":4093.165412015,"data":"step   2960/5978  epoch 0.99  loss 0.8872  switch 0.2077  duration 0.6795  lr 1.07e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":4118.999164912,"data":"step   2980/5978  epoch 1.00  loss 0.9398  switch 0.2270  duration 0.7129  lr 1.07e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":4148.250691798,"data":"  dev @ step 2986: loss 0.9303 (switch 0.2294, duration 0.7009), mean F1@0.5 0.7457, tuned 0.7995, sigma 0.0655, dur acc 0.6989\n"}
+,{"stream_name":"stdout","time":4166.514636119,"data":"step   3000/5978  epoch 1.00  loss 0.8942  switch 0.2117  duration 0.6826  lr 1.06e-05  0.91s/step\n"}
+,{"stream_name":"stdout","time":4188.82030565,"data":"  dev @ step 3000: loss 0.9384 (switch 0.2328, duration 0.7055), mean F1@0.5 0.7379, tuned 0.8010, sigma 0.0639, dur acc 0.6959\n"}
+,{"stream_name":"stdout","time":4216.185477248,"data":"step   3020/5978  epoch 1.01  loss 0.8503  switch 0.1976  duration 0.6528  lr 1.05e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":4241.950080029,"data":"step   3040/5978  epoch 1.02  loss 0.8274  switch 0.1876  duration 0.6398  lr 1.05e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":4267.772874516,"data":"step   3060/5978  epoch 1.02  loss 0.7992  switch 0.1774  duration 0.6218  lr 1.04e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":4294.094977811,"data":"step   3080/5978  epoch 1.03  loss 0.8441  switch 0.1928  duration 0.6513  lr 1.03e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":4319.744217702,"data":"step   3100/5978  epoch 1.04  loss 0.8199  switch 0.1923  duration 0.6277  lr 1.02e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":4345.364470904,"data":"step   3120/5978  epoch 1.04  loss 0.8438  switch 0.1944  duration 0.6494  lr 1.02e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":4371.185568324,"data":"step   3140/5978  epoch 1.05  loss 0.8207  switch 0.1961  duration 0.6246  lr 1.01e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":4396.860334605,"data":"step   3160/5978  epoch 1.06  loss 0.8185  switch 0.1907  duration 0.6278  lr 1.00e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":4422.737862861,"data":"step   3180/5978  epoch 1.06  loss 0.8456  switch 0.1992  duration 0.6464  lr 9.96e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":4448.388357771,"data":"step   3200/5978  epoch 1.07  loss 0.8460  switch 0.1944  duration 0.6516  lr 9.89e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":4474.913073282,"data":"step   3220/5978  epoch 1.08  loss 0.8455  switch 0.2043  duration 0.6412  lr 9.81e-06  1.33s/step\n"}
+,{"stream_name":"stdout","time":4500.692165217,"data":"step   3240/5978  epoch 1.08  loss 0.8473  switch 0.2005  duration 0.6468  lr 9.74e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":4526.598671185,"data":"step   3260/5978  epoch 1.09  loss 0.8019  switch 0.1888  duration 0.6132  lr 9.67e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":4552.691104162,"data":"step   3280/5978  epoch 1.10  loss 0.8149  switch 0.1892  duration 0.6257  lr 9.60e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":4578.799059405,"data":"step   3300/5978  epoch 1.11  loss 0.8091  switch 0.1901  duration 0.6190  lr 9.53e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":4604.443581321,"data":"step   3320/5978  epoch 1.11  loss 0.7954  switch 0.1760  duration 0.6194  lr 9.46e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":4630.595502115,"data":"step   3340/5978  epoch 1.12  loss 0.8009  switch 0.1847  duration 0.6162  lr 9.39e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":4657.0368379,"data":"step   3360/5978  epoch 1.13  loss 0.8262  switch 0.1882  duration 0.6380  lr 9.32e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":4683.189491692,"data":"step   3380/5978  epoch 1.13  loss 0.8188  switch 0.1871  duration 0.6317  lr 9.25e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":4708.813717015,"data":"step   3400/5978  epoch 1.14  loss 0.8336  switch 0.1941  duration 0.6395  lr 9.17e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":4735.212820373,"data":"step   3420/5978  epoch 1.15  loss 0.8118  switch 0.1854  duration 0.6263  lr 9.10e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":4761.0908558,"data":"step   3440/5978  epoch 1.15  loss 0.8395  switch 0.1934  duration 0.6460  lr 9.03e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":4786.994156861,"data":"step   3460/5978  epoch 1.16  loss 0.8327  switch 0.1946  duration 0.6380  lr 8.96e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":4812.356660963,"data":"step   3480/5978  epoch 1.17  loss 0.7808  switch 0.1724  duration 0.6084  lr 8.89e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":4838.928736587,"data":"step   3500/5978  epoch 1.17  loss 0.8140  switch 0.1920  duration 0.6220  lr 8.82e-06  1.33s/step\n"}
+,{"stream_name":"stdout","time":4861.256795934,"data":"  dev @ step 3500: loss 0.9534 (switch 0.2383, duration 0.7150), mean F1@0.5 0.7380, tuned 0.7986, sigma 0.0668, dur acc 0.7091\n"}
+,{"stream_name":"stdout","time":4887.113389324,"data":"step   3520/5978  epoch 1.18  loss 0.8422  switch 0.1956  duration 0.6466  lr 8.75e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":4913.101302753,"data":"step   3540/5978  epoch 1.19  loss 0.8435  switch 0.1962  duration 0.6473  lr 8.68e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":4939.993378694,"data":"step   3560/5978  epoch 1.19  loss 0.8350  switch 0.1981  duration 0.6368  lr 8.60e-06  1.34s/step\n"}
+,{"stream_name":"stdout","time":4966.113714931,"data":"step   3580/5978  epoch 1.20  loss 0.8115  switch 0.1853  duration 0.6262  lr 8.53e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":4992.827271316,"data":"step   3600/5978  epoch 1.21  loss 0.8123  switch 0.1944  duration 0.6179  lr 8.46e-06  1.34s/step\n"}
+,{"stream_name":"stdout","time":5018.689446961,"data":"step   3620/5978  epoch 1.21  loss 0.8311  switch 0.1914  duration 0.6398  lr 8.39e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":5044.927315575,"data":"step   3640/5978  epoch 1.22  loss 0.8129  switch 0.1780  duration 0.6349  lr 8.32e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":5071.034373261,"data":"step   3660/5978  epoch 1.23  loss 0.8321  switch 0.1903  duration 0.6417  lr 8.25e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":5096.730225956,"data":"step   3680/5978  epoch 1.23  loss 0.8222  switch 0.1907  duration 0.6316  lr 8.18e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":5122.877300007,"data":"step   3700/5978  epoch 1.24  loss 0.8548  switch 0.2105  duration 0.6443  lr 8.11e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":5148.793871814,"data":"step   3720/5978  epoch 1.25  loss 0.8124  switch 0.1898  duration 0.6225  lr 8.04e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":5174.750153199,"data":"step   3740/5978  epoch 1.25  loss 0.7963  switch 0.1806  duration 0.6156  lr 7.96e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":5200.665990409,"data":"step   3760/5978  epoch 1.26  loss 0.8136  switch 0.1873  duration 0.6262  lr 7.89e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":5226.466337192,"data":"step   3780/5978  epoch 1.27  loss 0.7713  switch 0.1762  duration 0.5951  lr 7.82e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":5251.884997412,"data":"step   3800/5978  epoch 1.27  loss 0.8307  switch 0.1871  duration 0.6436  lr 7.75e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":5277.214967751,"data":"step   3820/5978  epoch 1.28  loss 0.8236  switch 0.1893  duration 0.6343  lr 7.68e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":5302.763956666,"data":"step   3840/5978  epoch 1.29  loss 0.8141  switch 0.1886  duration 0.6254  lr 7.61e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":5328.725207377,"data":"step   3860/5978  epoch 1.29  loss 0.8035  switch 0.1836  duration 0.6200  lr 7.54e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":5354.69520881,"data":"step   3880/5978  epoch 1.30  loss 0.8162  switch 0.1954  duration 0.6209  lr 7.47e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":5379.950883778,"data":"step   3900/5978  epoch 1.31  loss 0.8182  switch 0.1883  duration 0.6300  lr 7.40e-06  1.26s/step\n"}
+,{"stream_name":"stdout","time":5406.185744449,"data":"step   3920/5978  epoch 1.31  loss 0.8179  switch 0.1929  duration 0.6249  lr 7.32e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":5432.059532882,"data":"step   3940/5978  epoch 1.32  loss 0.8129  switch 0.1886  duration 0.6242  lr 7.25e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":5457.636601852,"data":"step   3960/5978  epoch 1.33  loss 0.8316  switch 0.1937  duration 0.6379  lr 7.18e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":5483.128560649,"data":"step   3980/5978  epoch 1.33  loss 0.8136  switch 0.1914  duration 0.6222  lr 7.11e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":5508.550471153,"data":"step   4000/5978  epoch 1.34  loss 0.7895  switch 0.1825  duration 0.6071  lr 7.04e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":5530.82744649,"data":"  dev @ step 4000: loss 0.9575 (switch 0.2378, duration 0.7196), mean F1@0.5 0.7458, tuned 0.8011, sigma 0.0667, dur acc 0.7038\n"}
+,{"stream_name":"stdout","time":5558.167370291,"data":"step   4020/5978  epoch 1.35  loss 0.8071  switch 0.1738  duration 0.6333  lr 6.97e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":5584.241620119,"data":"step   4040/5978  epoch 1.35  loss 0.7696  switch 0.1838  duration 0.5858  lr 6.90e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":5609.63327388,"data":"step   4060/5978  epoch 1.36  loss 0.8170  switch 0.1995  duration 0.6175  lr 6.83e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":5635.428396334,"data":"step   4080/5978  epoch 1.37  loss 0.8210  switch 0.1988  duration 0.6222  lr 6.75e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":5661.368273426,"data":"step   4100/5978  epoch 1.37  loss 0.7980  switch 0.1876  duration 0.6104  lr 6.68e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":5687.39017557,"data":"step   4120/5978  epoch 1.38  loss 0.7919  switch 0.1838  duration 0.6081  lr 6.61e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":5713.546087179,"data":"step   4140/5978  epoch 1.39  loss 0.8096  switch 0.1920  duration 0.6176  lr 6.54e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":5739.076847947,"data":"step   4160/5978  epoch 1.39  loss 0.8262  switch 0.1951  duration 0.6311  lr 6.47e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":5764.882838446,"data":"step   4180/5978  epoch 1.40  loss 0.8027  switch 0.1765  duration 0.6262  lr 6.40e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":5790.862016631,"data":"step   4200/5978  epoch 1.41  loss 0.7903  switch 0.1810  duration 0.6093  lr 6.33e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":5816.905325084,"data":"step   4220/5978  epoch 1.41  loss 0.7955  switch 0.1843  duration 0.6112  lr 6.26e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":5842.391348847,"data":"step   4240/5978  epoch 1.42  loss 0.8100  switch 0.1916  duration 0.6184  lr 6.19e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":5868.205815276,"data":"step   4260/5978  epoch 1.43  loss 0.7738  switch 0.1764  duration 0.5974  lr 6.11e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":5894.31953558,"data":"step   4280/5978  epoch 1.43  loss 0.8270  switch 0.1926  duration 0.6344  lr 6.04e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":5921.230412103,"data":"step   4300/5978  epoch 1.44  loss 0.8353  switch 0.1908  duration 0.6445  lr 5.97e-06  1.35s/step\n"}
+,{"stream_name":"stdout","time":5947.636468748,"data":"step   4320/5978  epoch 1.45  loss 0.8295  switch 0.1992  duration 0.6303  lr 5.90e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":5973.85031207,"data":"step   4340/5978  epoch 1.45  loss 0.7853  switch 0.1799  duration 0.6054  lr 5.83e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":5999.481083324,"data":"step   4360/5978  epoch 1.46  loss 0.8267  switch 0.1946  duration 0.6321  lr 5.76e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":6025.216468988,"data":"step   4380/5978  epoch 1.47  loss 0.7929  switch 0.1868  duration 0.6061  lr 5.69e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":6051.116531006,"data":"step   4400/5978  epoch 1.47  loss 0.7812  switch 0.1746  duration 0.6066  lr 5.62e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":6077.055103449,"data":"step   4420/5978  epoch 1.48  loss 0.7925  switch 0.1865  duration 0.6060  lr 5.54e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":6103.677985953,"data":"step   4440/5978  epoch 1.49  loss 0.7944  switch 0.1913  duration 0.6031  lr 5.47e-06  1.33s/step\n"}
+,{"stream_name":"stdout","time":6129.855253817,"data":"step   4460/5978  epoch 1.49  loss 0.7949  switch 0.1867  duration 0.6082  lr 5.40e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":6155.399179913,"data":"step   4480/5978  epoch 1.50  loss 0.7755  switch 0.1797  duration 0.5958  lr 5.33e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":6181.969576631,"data":"step   4500/5978  epoch 1.51  loss 0.8046  switch 0.1931  duration 0.6116  lr 5.26e-06  1.33s/step\n"}
+,{"stream_name":"stdout","time":6204.305151845,"data":"  dev @ step 4500: loss 0.9641 (switch 0.2380, duration 0.7260), mean F1@0.5 0.7407, tuned 0.8018, sigma 0.0656, dur acc 0.7022\n"}
+,{"stream_name":"stdout","time":6231.720989009,"data":"step   4520/5978  epoch 1.51  loss 0.8010  switch 0.1936  duration 0.6074  lr 5.19e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":6258.163280627,"data":"step   4540/5978  epoch 1.52  loss 0.7904  switch 0.1823  duration 0.6081  lr 5.12e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":6283.996326416,"data":"step   4560/5978  epoch 1.53  loss 0.8070  switch 0.1903  duration 0.6167  lr 5.05e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":6309.423721325,"data":"step   4580/5978  epoch 1.53  loss 0.8062  switch 0.1894  duration 0.6169  lr 4.98e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":6335.558486507,"data":"step   4600/5978  epoch 1.54  loss 0.7500  switch 0.1762  duration 0.5738  lr 4.90e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":6361.925838761,"data":"step   4620/5978  epoch 1.55  loss 0.8061  switch 0.1919  duration 0.6142  lr 4.83e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":6387.406914241,"data":"step   4640/5978  epoch 1.55  loss 0.8218  switch 0.1865  duration 0.6353  lr 4.76e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":6413.792098057,"data":"step   4660/5978  epoch 1.56  loss 0.8245  switch 0.1909  duration 0.6335  lr 4.69e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":6439.116844039,"data":"step   4680/5978  epoch 1.57  loss 0.7942  switch 0.1802  duration 0.6140  lr 4.62e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":6465.361232215,"data":"step   4700/5978  epoch 1.57  loss 0.7927  switch 0.1798  duration 0.6129  lr 4.55e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":6491.044522945,"data":"step   4720/5978  epoch 1.58  loss 0.7974  switch 0.1806  duration 0.6168  lr 4.48e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":6517.433042581,"data":"step   4740/5978  epoch 1.59  loss 0.8088  switch 0.1833  duration 0.6255  lr 4.41e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":6543.443632876,"data":"step   4760/5978  epoch 1.59  loss 0.7798  switch 0.1783  duration 0.6015  lr 4.33e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":6569.614958439,"data":"step   4780/5978  epoch 1.60  loss 0.8124  switch 0.1834  duration 0.6290  lr 4.26e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":6595.194355016,"data":"step   4800/5978  epoch 1.61  loss 0.7889  switch 0.1829  duration 0.6060  lr 4.19e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":6620.993115802,"data":"step   4820/5978  epoch 1.61  loss 0.7732  switch 0.1796  duration 0.5935  lr 4.12e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":6646.758759948,"data":"step   4840/5978  epoch 1.62  loss 0.8212  switch 0.1980  duration 0.6231  lr 4.05e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":6672.518645287,"data":"step   4860/5978  epoch 1.63  loss 0.7744  switch 0.1740  duration 0.6004  lr 3.98e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":6698.603022744,"data":"step   4880/5978  epoch 1.63  loss 0.7913  switch 0.1846  duration 0.6067  lr 3.91e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":6724.02180097,"data":"step   4900/5978  epoch 1.64  loss 0.8018  switch 0.1812  duration 0.6206  lr 3.84e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":6750.155861471,"data":"step   4920/5978  epoch 1.65  loss 0.8046  switch 0.1929  duration 0.6116  lr 3.77e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":6776.303532273,"data":"step   4940/5978  epoch 1.65  loss 0.8090  switch 0.1947  duration 0.6143  lr 3.69e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":6802.278845735,"data":"step   4960/5978  epoch 1.66  loss 0.7696  switch 0.1724  duration 0.5972  lr 3.62e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":6827.742627467,"data":"step   4980/5978  epoch 1.67  loss 0.8091  switch 0.1838  duration 0.6253  lr 3.55e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":6853.888185444,"data":"step   5000/5978  epoch 1.67  loss 0.8401  switch 0.1952  duration 0.6449  lr 3.48e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":6876.100355055,"data":"  dev @ step 5000: loss 0.9498 (switch 0.2353, duration 0.7146), mean F1@0.5 0.7408, tuned 0.8033, sigma 0.0686, dur acc 0.7050\n"}
+,{"stream_name":"stdout","time":6903.492689588,"data":"step   5020/5978  epoch 1.68  loss 0.7769  switch 0.1817  duration 0.5952  lr 3.41e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":6929.602857692,"data":"step   5040/5978  epoch 1.69  loss 0.7862  switch 0.1743  duration 0.6119  lr 3.34e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":6955.272707305,"data":"step   5060/5978  epoch 1.69  loss 0.8247  switch 0.1889  duration 0.6357  lr 3.27e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":6981.038847588,"data":"step   5080/5978  epoch 1.70  loss 0.7926  switch 0.1886  duration 0.6040  lr 3.20e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":7006.468909653,"data":"step   5100/5978  epoch 1.71  loss 0.7989  switch 0.1829  duration 0.6160  lr 3.12e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":7032.181881721,"data":"step   5120/5978  epoch 1.71  loss 0.8092  switch 0.1874  duration 0.6218  lr 3.05e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":7057.613231559,"data":"step   5140/5978  epoch 1.72  loss 0.8174  switch 0.1916  duration 0.6257  lr 2.98e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":7082.965713736,"data":"step   5160/5978  epoch 1.73  loss 0.7850  switch 0.1854  duration 0.5996  lr 2.91e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":7108.476201511,"data":"step   5180/5978  epoch 1.73  loss 0.8025  switch 0.1900  duration 0.6125  lr 2.84e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":7134.582472713,"data":"step   5200/5978  epoch 1.74  loss 0.7908  switch 0.1793  duration 0.6115  lr 2.77e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":7160.529942643,"data":"step   5220/5978  epoch 1.75  loss 0.8017  switch 0.1755  duration 0.6262  lr 2.70e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":7186.845139618,"data":"step   5240/5978  epoch 1.75  loss 0.7755  switch 0.1798  duration 0.5957  lr 2.63e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":7212.83271824,"data":"step   5260/5978  epoch 1.76  loss 0.8121  switch 0.1854  duration 0.6267  lr 2.56e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":7238.506654647,"data":"step   5280/5978  epoch 1.77  loss 0.7794  switch 0.1861  duration 0.5932  lr 2.48e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":7265.084501654,"data":"step   5300/5978  epoch 1.77  loss 0.8084  switch 0.1877  duration 0.6206  lr 2.41e-06  1.33s/step\n"}
+,{"stream_name":"stdout","time":7291.359320997,"data":"step   5320/5978  epoch 1.78  loss 0.7911  switch 0.1823  duration 0.6088  lr 2.34e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":7317.346771313,"data":"step   5340/5978  epoch 1.79  loss 0.7803  switch 0.1741  duration 0.6062  lr 2.27e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":7343.407284946,"data":"step   5360/5978  epoch 1.79  loss 0.7617  switch 0.1697  duration 0.5921  lr 2.20e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":7369.690091541,"data":"step   5380/5978  epoch 1.80  loss 0.7738  switch 0.1791  duration 0.5947  lr 2.13e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":7395.404950589,"data":"step   5400/5978  epoch 1.81  loss 0.7838  switch 0.1816  duration 0.6023  lr 2.06e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":7421.638573636,"data":"step   5420/5978  epoch 1.81  loss 0.8044  switch 0.1888  duration 0.6156  lr 1.99e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":7447.434378219,"data":"step   5440/5978  epoch 1.82  loss 0.7942  switch 0.1823  duration 0.6119  lr 1.91e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":7472.881676058,"data":"step   5460/5978  epoch 1.83  loss 0.7797  switch 0.1759  duration 0.6038  lr 1.84e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":7499.197820868,"data":"step   5480/5978  epoch 1.83  loss 0.7927  switch 0.1788  duration 0.6139  lr 1.77e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":7525.038392205,"data":"step   5500/5978  epoch 1.84  loss 0.8097  switch 0.1930  duration 0.6167  lr 1.70e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":7547.287385906,"data":"  dev @ step 5500: loss 0.9537 (switch 0.2359, duration 0.7177), mean F1@0.5 0.7417, tuned 0.8029, sigma 0.0651, dur acc 0.7020\n"}
+,{"stream_name":"stdout","time":7573.10855609,"data":"step   5520/5978  epoch 1.85  loss 0.7584  switch 0.1720  duration 0.5865  lr 1.63e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":7598.641461303,"data":"step   5540/5978  epoch 1.85  loss 0.7930  switch 0.1739  duration 0.6191  lr 1.56e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":7624.679356212,"data":"step   5560/5978  epoch 1.86  loss 0.7977  switch 0.1877  duration 0.6100  lr 1.49e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":7650.776999307,"data":"step   5580/5978  epoch 1.87  loss 0.8011  switch 0.1891  duration 0.6120  lr 1.42e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":7676.52359179,"data":"step   5600/5978  epoch 1.87  loss 0.7844  switch 0.1787  duration 0.6056  lr 1.35e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":7702.016476877,"data":"step   5620/5978  epoch 1.88  loss 0.7752  switch 0.1710  duration 0.6042  lr 1.27e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":7728.211038295,"data":"step   5640/5978  epoch 1.89  loss 0.8223  switch 0.1972  duration 0.6251  lr 1.20e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":7754.131705941,"data":"step   5660/5978  epoch 1.89  loss 0.7874  switch 0.1830  duration 0.6044  lr 1.13e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":7780.360535926,"data":"step   5680/5978  epoch 1.90  loss 0.7852  switch 0.1835  duration 0.6017  lr 1.06e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":7805.96320128,"data":"step   5700/5978  epoch 1.91  loss 0.7853  switch 0.1811  duration 0.6042  lr 9.89e-07  1.28s/step\n"}
+,{"stream_name":"stdout","time":7832.11082826,"data":"step   5720/5978  epoch 1.91  loss 0.8071  switch 0.1914  duration 0.6157  lr 9.18e-07  1.31s/step\n"}
+,{"stream_name":"stdout","time":7858.226346381,"data":"step   5740/5978  epoch 1.92  loss 0.7873  switch 0.1877  duration 0.5995  lr 8.47e-07  1.31s/step\n"}
+,{"stream_name":"stdout","time":7883.611274769,"data":"step   5760/5978  epoch 1.93  loss 0.7939  switch 0.1798  duration 0.6141  lr 7.76e-07  1.27s/step\n"}
+,{"stream_name":"stdout","time":7909.847477755,"data":"step   5780/5978  epoch 1.93  loss 0.8068  switch 0.1878  duration 0.6190  lr 7.05e-07  1.31s/step\n"}
+,{"stream_name":"stdout","time":7935.975264497,"data":"step   5800/5978  epoch 1.94  loss 0.8096  switch 0.1930  duration 0.6166  lr 6.33e-07  1.31s/step\n"}
+,{"stream_name":"stdout","time":7962.193119201,"data":"step   5820/5978  epoch 1.95  loss 0.8070  switch 0.1862  duration 0.6208  lr 5.62e-07  1.31s/step\n"}
+,{"stream_name":"stdout","time":7987.939650042,"data":"step   5840/5978  epoch 1.95  loss 0.7904  switch 0.1826  duration 0.6077  lr 4.91e-07  1.29s/step\n"}
+,{"stream_name":"stdout","time":8013.810151297,"data":"step   5860/5978  epoch 1.96  loss 0.8064  switch 0.1823  duration 0.6241  lr 4.20e-07  1.29s/step\n"}
+,{"stream_name":"stdout","time":8039.793990462,"data":"step   5880/5978  epoch 1.97  loss 0.8053  switch 0.1855  duration 0.6198  lr 3.49e-07  1.30s/step\n"}
+,{"stream_name":"stdout","time":8065.595931493,"data":"step   5900/5978  epoch 1.98  loss 0.8306  switch 0.1938  duration 0.6369  lr 2.78e-07  1.29s/step\n"}
+,{"stream_name":"stdout","time":8091.522162283,"data":"step   5920/5978  epoch 1.98  loss 0.7860  switch 0.1862  duration 0.5998  lr 2.06e-07  1.30s/step\n"}
+,{"stream_name":"stdout","time":8117.512989977,"data":"step   5940/5978  epoch 1.99  loss 0.7987  switch 0.1821  duration 0.6167  lr 1.35e-07  1.30s/step\n"}
+,{"stream_name":"stdout","time":8144.184037673,"data":"step   5960/5978  epoch 2.00  loss 0.7818  switch 0.1771  duration 0.6047  lr 6.41e-08  1.33s/step\n"}
+,{"stream_name":"stdout","time":8185.837410198,"data":"  dev @ step 5975: loss 0.9522 (switch 0.2357, duration 0.7165), mean F1@0.5 0.7444, tuned 0.8036, sigma 0.0655, dur acc 0.7032\n"}
+,{"stream_name":"stdout","time":8187.140478307,"data":"training finished: 5975 steps in 134.4 min (1.35 s/step), 0 steps dropped for a non-finite loss, 3 fp16 steps skipped by GradScaler (final loss scale 32768), peak GPU memory [10.22, 0.0] GB\n"}
+,{"stream_name":"stdout","time":8546.732722871,"data":"\n"}
+,{"stream_name":"stdout","time":8546.732771603,"data":"# b_seed1: test split\n"}
+,{"stream_name":"stdout","time":8546.732791418,"data":"\n"}
+,{"stream_name":"stdout","time":8546.732794223,"data":"| pair | switch_rate_% | threshold | P | R | F1 | F1_at_0.5 | dur_acc | F1_macro_by_type |\n"}
+,{"stream_name":"stdout","time":8546.732796599,"data":"|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":8546.732798841,"data":"| Arabic_eng | 12.94 | 0.85 | 0.8755 | 0.8201 | 0.8469 | 0.7796 | 0.7017 | 0.853 |\n"}
+,{"stream_name":"stdout","time":8546.732801124,"data":"| Can_Eng | 12.64 | 0.8 | 0.7414 | 0.6839 | 0.7115 | 0.6312 | 0.6583 | 0.7121 |\n"}
+,{"stream_name":"stdout","time":8546.732803375,"data":"| Chinese_eng | 10.62 | 0.85 | 0.8813 | 0.8312 | 0.8555 | 0.7893 | 0.7565 | 0.8622 |\n"}
+,{"stream_name":"stdout","time":8546.732805716,"data":"| French_eng | 11.04 | 0.9 | 0.92 | 0.8068 | 0.8597 | 0.8191 | 0.7485 | 0.8492 |\n"}
+,{"stream_name":"stdout","time":8546.732807953,"data":"| German_Eng | 11.68 | 0.85 | 0.8495 | 0.8038 | 0.826 | 0.7803 | 0.721 | 0.8282 |\n"}
+,{"stream_name":"stdout","time":8546.732810211,"data":"| German_French | 10.89 | 0.9 | 0.8756 | 0.7461 | 0.8057 | 0.7402 | 0.6771 | 0.8037 |\n"}
+,{"stream_name":"stdout","time":8546.732812478,"data":"| Hindi_eng | 23.72 | 0.8 | 0.6829 | 0.8012 | 0.7374 | 0.696 | 0.6293 | 0.7423 |\n"}
+,{"stream_name":"stdout","time":8546.732814908,"data":"| Italian_eng | 10.77 | 0.85 | 0.8621 | 0.8109 | 0.8357 | 0.778 | 0.7411 | 0.8332 |\n"}
+,{"stream_name":"stdout","time":8546.732817253,"data":"| Japanese_eng | 8.56 | 0.85 | 0.9111 | 0.8723 | 0.8913 | 0.8385 | 0.8415 | 0.8931 |\n"}
+,{"stream_name":"stdout","time":8546.732819492,"data":"| Korean_eng | 14.02 | 0.9 | 0.9339 | 0.8635 | 0.8973 | 0.8389 | 0.6982 | 0.9013 |\n"}
+,{"stream_name":"stdout","time":8546.732821723,"data":"| Malay_eng | 15.59 | 0.8 | 0.7427 | 0.7185 | 0.7304 | 0.6517 | 0.6335 | 0.7399 |\n"}
+,{"stream_name":"stdout","time":8546.732823966,"data":"| Philippines_eng | 20.33 | 0.75 | 0.6023 | 0.7733 | 0.6772 | 0.6255 | 0.6089 | 0.6799 |\n"}
+,{"stream_name":"stdout","time":8546.732826317,"data":"| Russian_eng | 12.76 | 0.85 | 0.8477 | 0.7775 | 0.8111 | 0.7366 | 0.685 | 0.806 |\n"}
+,{"stream_name":"stdout","time":8546.732828603,"data":"| Spanish_eng | 12.05 | 0.85 | 0.8498 | 0.7958 | 0.8219 | 0.7587 | 0.7142 | 0.8235 |\n"}
+,{"stream_name":"stdout","time":8546.732830939,"data":"| Vietnamese_eng | 11.18 | 0.85 | 0.8335 | 0.7652 | 0.7978 | 0.7288 | 0.7492 | 0.8051 |\n"}
+,{"stream_name":"stdout","time":8546.732833291,"data":"\n"}
+,{"stream_name":"stdout","time":8546.73283547,"data":"Mean Anticipatory F1 = 0.8070, sigma = 0.0633 (min 0.677 Philippines_eng, max 0.897 Korean_eng); mean F1 at threshold 0.5 = 0.7462; duration accuracy at true switches = 0.7043; macro F1 by switch type = 0.8088.\n"}
+,{"stream_name":"stdout","time":8546.732838851,"data":"\n"}
+,{"stream_name":"stdout","time":8546.733160275,"data":"wrote /kaggle/working/runs/b_seed1/summary.json\n"}
+,{"stream_name":"stdout","time":8551.571106894,"data":"$ /usr/bin/python3 evaluate.py --run_dir /kaggle/working/runs/b_seed1 --split test --save_predictions 1\n"}
+,{"stream_name":"stderr","time":8562.357741066,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights:  89%|████████▊ | 257/290 [00:00\u003c00:00, 2541.17it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 2669.54it/s]\n"}
+,{"stream_name":"stdout","time":8756.632205644,"data":"Qwen/Qwen2.5-0.5B (Qwen2Model, causal by construction), 24 layers, hidden 896, 494.0M parameters, 494.0M trainable\n"}
+,{"stream_name":"stdout","time":8756.632272195,"data":"wrote /kaggle/working/runs/b_seed1/test_predictions.csv.gz\n"}
+,{"stream_name":"stdout","time":8756.632281127,"data":"| pair | threshold | P | R | F1 | F1_at_0.5 | dur_acc | F1_macro_by_type |\n"}
+,{"stream_name":"stdout","time":8756.63230147,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":8756.632305645,"data":"| Arabic_eng | 0.85 | 0.8757 | 0.8201 | 0.847 | 0.7797 | 0.7017 | 0.8531 |\n"}
+,{"stream_name":"stdout","time":8756.632308732,"data":"| Can_Eng | 0.8 | 0.7414 | 0.684 | 0.7115 | 0.631 | 0.6584 | 0.7122 |\n"}
+,{"stream_name":"stdout","time":8756.632312496,"data":"| Chinese_eng | 0.85 | 0.8812 | 0.8315 | 0.8556 | 0.7894 | 0.7569 | 0.8624 |\n"}
+,{"stream_name":"stdout","time":8756.632316269,"data":"| French_eng | 0.9 | 0.92 | 0.8068 | 0.8597 | 0.819 | 0.7488 | 0.8492 |\n"}
+,{"stream_name":"stdout","time":8756.632319841,"data":"| German_Eng | 0.85 | 0.8494 | 0.8036 | 0.8259 | 0.7801 | 0.721 | 0.828 |\n"}
+,{"stream_name":"stdout","time":8756.632323602,"data":"| German_French | 0.9 | 0.8759 | 0.7461 | 0.8058 | 0.7402 | 0.6776 | 0.8038 |\n"}
+,{"stream_name":"stdout","time":8756.632327052,"data":"| Hindi_eng | 0.8 | 0.6827 | 0.8011 | 0.7372 | 0.696 | 0.6293 | 0.7421 |\n"}
+,{"stream_name":"stdout","time":8756.632330427,"data":"| Italian_eng | 0.85 | 0.8625 | 0.8109 | 0.8359 | 0.7778 | 0.7411 | 0.8334 |\n"}
+,{"stream_name":"stdout","time":8756.632334437,"data":"| Japanese_eng | 0.85 | 0.9115 | 0.8723 | 0.8914 | 0.8388 | 0.8417 | 0.8933 |\n"}
+,{"stream_name":"stdout","time":8756.632338226,"data":"| Korean_eng | 0.9 | 0.9339 | 0.8635 | 0.8973 | 0.8388 | 0.698 | 0.9013 |\n"}
+,{"stream_name":"stdout","time":8756.632341661,"data":"| Malay_eng | 0.8 | 0.7426 | 0.7185 | 0.7303 | 0.6519 | 0.6337 | 0.7398 |\n"}
+,{"stream_name":"stdout","time":8756.632345159,"data":"| Philippines_eng | 0.75 | 0.6024 | 0.7734 | 0.6773 | 0.6255 | 0.6091 | 0.68 |\n"}
+,{"stream_name":"stdout","time":8756.6323491,"data":"| Russian_eng | 0.85 | 0.8475 | 0.7775 | 0.811 | 0.7365 | 0.6848 | 0.8059 |\n"}
+,{"stream_name":"stdout","time":8756.63235257,"data":"| Spanish_eng | 0.85 | 0.85 | 0.7958 | 0.822 | 0.7588 | 0.7142 | 0.8236 |\n"}
+,{"stream_name":"stdout","time":8756.63235642,"data":"| Vietnamese_eng | 0.85 | 0.8336 | 0.7652 | 0.7979 | 0.7288 | 0.7492 | 0.8051 |\n"}
+,{"stream_name":"stdout","time":8756.632360198,"data":"{\n"}
+,{"stream_name":"stdout","time":8756.632363372,"data":"  \"pairs\": 15,\n"}
+,{"stream_name":"stdout","time":8756.632366638,"data":"  \"mean_F1\": 0.8071,\n"}
+,{"stream_name":"stdout","time":8756.632369979,"data":"  \"sigma_F1\": 0.0634,\n"}
+,{"stream_name":"stdout","time":8756.632373278,"data":"  \"min_F1\": 0.6773,\n"}
+,{"stream_name":"stdout","time":8756.632376742,"data":"  \"min_pair\": \"Philippines_eng\",\n"}
+,{"stream_name":"stdout","time":8756.632385252,"data":"  \"max_F1\": 0.8973,\n"}
+,{"stream_name":"stdout","time":8756.632387783,"data":"  \"max_pair\": \"Korean_eng\",\n"}
+,{"stream_name":"stdout","time":8756.632390002,"data":"  \"mean_F1_at_0.5\": 0.7462,\n"}
+,{"stream_name":"stdout","time":8756.632392208,"data":"  \"mean_dur_acc\": 0.7044,\n"}
+,{"stream_name":"stdout","time":8756.632394491,"data":"  \"mean_F1_macro_by_type\": 0.8089,\n"}
+,{"stream_name":"stdout","time":8756.632396774,"data":"  \"mean_F1_inter\": 0.856,\n"}
+,{"stream_name":"stdout","time":8756.632398986,"data":"  \"mean_F1_intra\": 0.7096,\n"}
+,{"stream_name":"stdout","time":8756.632401704,"data":"  \"mean_F1_tag\": 0.861\n"}
+,{"stream_name":"stdout","time":8756.632403924,"data":"}\n"}
+,{"stream_name":"stdout","time":8756.632406136,"data":"wrote /kaggle/working/runs/b_seed1/test_metrics_eval.csv\n"}
+,{"stream_name":"stdout","time":8758.607773134,"data":"\n"}
+,{"stream_name":"stdout","time":8758.607811955,"data":"===== run b_seed2  (146 min elapsed) =====\n"}
+,{"stream_name":"stdout","time":8758.607817999,"data":"$ /usr/bin/python3 train.py --data_dir /kaggle/input/switchlingua-processed --out_dir /kaggle/working/runs/b_seed2 --run_name b_seed2 --model qwen --epochs 2 --batch_size 4 --grad_accum 8 --data_parallel 0 --eval_every 500 --time_budget_min 150 --seed 2\n"}
+,{"stream_name":"stdout","time":8766.187641307,"data":"== train.py  2026-12-03 09:12:05  out_dir = /kaggle/working/runs/b_seed2\n"}
+,{"stream_name":"stdout","time":8766.187684191,"data":"device cuda, mixed precision torch.float16, torch 2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":8776.085676952,"data":"15 pairs: Arabic_eng Hindi_eng Korean_eng Russian_eng Chinese_eng Can_Eng Japanese_eng Spanish_eng French_eng German_Eng Italian_eng Malay_eng Philippines_eng Vietnamese_eng German_French\n"}
+,{"stream_name":"stdout","time":8776.085986568,"data":"conversations: train 95,038, dev 11,871 (periodic eval on 1,500), test 11,874; dev and test exclude 7 and 8 conversations that duplicate an earlier split\n"}
+,{"stream_name":"stdout","time":8776.311140559,"data":"training positions 5,217,388, switches 686,584 (13.2%), duration bins [234079, 156222, 296283]\n"}
+,{"stream_name":"stdout","time":8810.160851057,"data":"95,630 training windows of \u003c= 256 subwords, 23,908 batches per epoch (tokenized in 34s)\n"}
+,{"stream_name":"stderr","time":8812.165870715,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights:  89%|████████▊ | 257/290 [00:00\u003c00:00, 2568.99it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 2644.64it/s]\n"}
+,{"stream_name":"stdout","time":8813.603439426,"data":"Qwen/Qwen2.5-0.5B (Qwen2Model, causal by construction), 24 layers, hidden 896, 494.0M parameters, 494.0M trainable\n"}
+,{"stream_name":"stdout","time":8813.603846587,"data":"L = 1 * CE_switch + 1 * CE_duration, ignore_index = -1, switch class weights [1.0, 6.599052906036377], duration class weights [0.9777098298072815, 1.4649749994277954, 0.7724416851997375]\n"}
+,{"stream_name":"stdout","time":8813.607988104,"data":"5,978 optimizer steps (2 epochs x 2,989), warmup 358, lr 2e-05, head lr 0.0001, batch 4 x accumulation 8\n"}
+,{"stream_name":"stdout","time":8823.671133908,"data":"fp16 gradient overflow at step 6; GradScaler skipped the update (loss scale now 32768), 1 so far\n"}
+,{"stream_name":"stdout","time":8841.768436061,"data":"step     20/5978  epoch 0.01  loss 2.0244  switch 0.8004  duration 1.2240  lr 1.12e-06  1.39s/step\n"}
+,{"stream_name":"stdout","time":8868.075093019,"data":"step     40/5978  epoch 0.01  loss 1.7678  switch 0.6558  duration 1.1119  lr 2.23e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":8887.973434538,"data":"fp16 gradient overflow at step 54; GradScaler skipped the update (loss scale now 16384), 2 so far\n"}
+,{"stream_name":"stdout","time":8895.729420959,"data":"step     60/5978  epoch 0.02  loss 1.4762  switch 0.4931  duration 0.9831  lr 3.35e-06  1.38s/step\n"}
+,{"stream_name":"stdout","time":8921.921921324,"data":"step     80/5978  epoch 0.03  loss 1.3220  switch 0.3922  duration 0.9298  lr 4.47e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":8948.258330606,"data":"step    100/5978  epoch 0.03  loss 1.2452  switch 0.3691  duration 0.8761  lr 5.59e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":8974.504566092,"data":"step    120/5978  epoch 0.04  loss 1.2232  switch 0.3546  duration 0.8686  lr 6.70e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":9000.223129215,"data":"step    140/5978  epoch 0.05  loss 1.1413  switch 0.3056  duration 0.8357  lr 7.82e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":9026.800316574,"data":"step    160/5978  epoch 0.05  loss 1.1071  switch 0.3002  duration 0.8068  lr 8.94e-06  1.33s/step\n"}
+,{"stream_name":"stdout","time":9052.939162295,"data":"step    180/5978  epoch 0.06  loss 1.0926  switch 0.2852  duration 0.8074  lr 1.01e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":9078.837035703,"data":"step    200/5978  epoch 0.07  loss 1.0824  switch 0.2941  duration 0.7883  lr 1.12e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":9105.366954546,"data":"step    220/5978  epoch 0.07  loss 1.0804  switch 0.2900  duration 0.7903  lr 1.23e-05  1.33s/step\n"}
+,{"stream_name":"stdout","time":9131.716183686,"data":"step    240/5978  epoch 0.08  loss 1.0780  switch 0.2927  duration 0.7853  lr 1.34e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":9157.534160298,"data":"step    260/5978  epoch 0.09  loss 1.0845  switch 0.2925  duration 0.7920  lr 1.45e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":9183.729990592,"data":"step    280/5978  epoch 0.09  loss 1.0908  switch 0.2979  duration 0.7929  lr 1.56e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":9209.75121417,"data":"step    300/5978  epoch 0.10  loss 1.0728  switch 0.2889  duration 0.7838  lr 1.68e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":9235.890363933,"data":"step    320/5978  epoch 0.11  loss 1.0639  switch 0.2717  duration 0.7922  lr 1.79e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":9262.107932767,"data":"step    340/5978  epoch 0.11  loss 1.0730  switch 0.2866  duration 0.7864  lr 1.90e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":9288.91457958,"data":"step    360/5978  epoch 0.12  loss 1.0257  switch 0.2620  duration 0.7636  lr 2.00e-05  1.34s/step\n"}
+,{"stream_name":"stdout","time":9315.622896239,"data":"step    380/5978  epoch 0.13  loss 1.0450  switch 0.2739  duration 0.7711  lr 1.99e-05  1.33s/step\n"}
+,{"stream_name":"stdout","time":9341.936719615,"data":"step    400/5978  epoch 0.13  loss 1.0544  switch 0.2705  duration 0.7839  lr 1.99e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":9368.222905165,"data":"step    420/5978  epoch 0.14  loss 1.0505  switch 0.2731  duration 0.7774  lr 1.98e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":9394.176866661,"data":"step    440/5978  epoch 0.15  loss 1.0135  switch 0.2619  duration 0.7517  lr 1.97e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":9420.453076214,"data":"step    460/5978  epoch 0.15  loss 1.0584  switch 0.2758  duration 0.7826  lr 1.96e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":9446.923223759,"data":"step    480/5978  epoch 0.16  loss 1.0384  switch 0.2715  duration 0.7669  lr 1.96e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":9473.045146538,"data":"step    500/5978  epoch 0.17  loss 1.0223  switch 0.2609  duration 0.7615  lr 1.95e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":9495.602238602,"data":"  dev @ step 500: loss 1.0089 (switch 0.2596, duration 0.7493), mean F1@0.5 0.6994, tuned 0.7841, sigma 0.0786, dur acc 0.6711\n"}
+,{"stream_name":"stdout","time":9522.691117154,"data":"step    520/5978  epoch 0.17  loss 0.9901  switch 0.2564  duration 0.7337  lr 1.94e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":9548.894975919,"data":"step    540/5978  epoch 0.18  loss 1.0320  switch 0.2601  duration 0.7719  lr 1.94e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":9574.750147301,"data":"step    560/5978  epoch 0.19  loss 1.0097  switch 0.2570  duration 0.7527  lr 1.93e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":9601.557111491,"data":"step    580/5978  epoch 0.19  loss 1.0337  switch 0.2687  duration 0.7651  lr 1.92e-05  1.34s/step\n"}
+,{"stream_name":"stdout","time":9627.6214385,"data":"step    600/5978  epoch 0.20  loss 1.0221  switch 0.2588  duration 0.7633  lr 1.91e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":9654.06074316,"data":"step    620/5978  epoch 0.21  loss 1.0322  switch 0.2659  duration 0.7663  lr 1.91e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":9680.033646225,"data":"step    640/5978  epoch 0.21  loss 1.0007  switch 0.2494  duration 0.7513  lr 1.90e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":9705.551826727,"data":"step    660/5978  epoch 0.22  loss 1.0107  switch 0.2552  duration 0.7555  lr 1.89e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":9731.829563137,"data":"step    680/5978  epoch 0.23  loss 0.9920  switch 0.2521  duration 0.7399  lr 1.89e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":9757.572997426,"data":"step    700/5978  epoch 0.23  loss 0.9958  switch 0.2448  duration 0.7510  lr 1.88e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":9783.824091739,"data":"step    720/5978  epoch 0.24  loss 0.9959  switch 0.2462  duration 0.7498  lr 1.87e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":9809.367855118,"data":"step    740/5978  epoch 0.25  loss 1.0277  switch 0.2637  duration 0.7639  lr 1.86e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":9836.010194839,"data":"step    760/5978  epoch 0.25  loss 0.9824  switch 0.2504  duration 0.7320  lr 1.86e-05  1.33s/step\n"}
+,{"stream_name":"stdout","time":9861.885549924,"data":"step    780/5978  epoch 0.26  loss 1.0073  switch 0.2457  duration 0.7616  lr 1.85e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":9887.877040441,"data":"step    800/5978  epoch 0.27  loss 0.9735  switch 0.2377  duration 0.7358  lr 1.84e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":9913.670812604,"data":"step    820/5978  epoch 0.28  loss 0.9977  switch 0.2455  duration 0.7522  lr 1.84e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":9939.45207015,"data":"step    840/5978  epoch 0.28  loss 0.9789  switch 0.2377  duration 0.7412  lr 1.83e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":9965.300364462,"data":"step    860/5978  epoch 0.29  loss 1.0295  switch 0.2633  duration 0.7662  lr 1.82e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":9990.531399525,"data":"step    880/5978  epoch 0.30  loss 0.9780  switch 0.2513  duration 0.7267  lr 1.81e-05  1.26s/step\n"}
+,{"stream_name":"stdout","time":10016.243675589,"data":"step    900/5978  epoch 0.30  loss 1.0147  switch 0.2537  duration 0.7610  lr 1.81e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":10042.216562001,"data":"step    920/5978  epoch 0.31  loss 0.9925  switch 0.2464  duration 0.7462  lr 1.80e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":10068.694655957,"data":"step    940/5978  epoch 0.32  loss 0.9669  switch 0.2361  duration 0.7308  lr 1.79e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":10094.515789577,"data":"step    960/5978  epoch 0.32  loss 0.9759  switch 0.2440  duration 0.7319  lr 1.79e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":10120.664812096,"data":"step    980/5978  epoch 0.33  loss 0.9921  switch 0.2457  duration 0.7464  lr 1.78e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":10147.072709104,"data":"step   1000/5978  epoch 0.34  loss 0.9898  switch 0.2417  duration 0.7481  lr 1.77e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":10169.72972031,"data":"  dev @ step 1000: loss 0.9629 (switch 0.2420, duration 0.7209), mean F1@0.5 0.7303, tuned 0.7954, sigma 0.0795, dur acc 0.6884\n"}
+,{"stream_name":"stdout","time":10197.481576806,"data":"step   1020/5978  epoch 0.34  loss 1.0053  switch 0.2497  duration 0.7556  lr 1.76e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":10223.587396872,"data":"step   1040/5978  epoch 0.35  loss 0.9834  switch 0.2494  duration 0.7340  lr 1.76e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":10249.417830979,"data":"step   1060/5978  epoch 0.36  loss 1.0027  switch 0.2570  duration 0.7457  lr 1.75e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":10274.832236556,"data":"step   1080/5978  epoch 0.36  loss 1.0195  switch 0.2556  duration 0.7640  lr 1.74e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":10300.764137067,"data":"step   1100/5978  epoch 0.37  loss 1.0095  switch 0.2565  duration 0.7530  lr 1.74e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":10325.965537305,"data":"step   1120/5978  epoch 0.38  loss 0.9779  switch 0.2422  duration 0.7356  lr 1.73e-05  1.26s/step\n"}
+,{"stream_name":"stdout","time":10351.991824077,"data":"step   1140/5978  epoch 0.38  loss 0.9650  switch 0.2330  duration 0.7320  lr 1.72e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":10378.937115492,"data":"step   1160/5978  epoch 0.39  loss 0.9827  switch 0.2424  duration 0.7403  lr 1.71e-05  1.35s/step\n"}
+,{"stream_name":"stdout","time":10404.970770093,"data":"step   1180/5978  epoch 0.40  loss 0.9547  switch 0.2348  duration 0.7199  lr 1.71e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":10430.674002443,"data":"step   1200/5978  epoch 0.40  loss 1.0129  switch 0.2538  duration 0.7592  lr 1.70e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":10456.426181288,"data":"step   1220/5978  epoch 0.41  loss 0.9620  switch 0.2420  duration 0.7200  lr 1.69e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":10482.75733525,"data":"step   1240/5978  epoch 0.42  loss 0.9641  switch 0.2471  duration 0.7171  lr 1.69e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":10509.170943336,"data":"step   1260/5978  epoch 0.42  loss 0.9773  switch 0.2425  duration 0.7349  lr 1.68e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":10535.212172981,"data":"step   1280/5978  epoch 0.43  loss 0.9560  switch 0.2374  duration 0.7186  lr 1.67e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":10561.223487609,"data":"step   1300/5978  epoch 0.44  loss 0.9706  switch 0.2509  duration 0.7197  lr 1.66e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":10587.247388742,"data":"step   1320/5978  epoch 0.44  loss 0.9462  switch 0.2294  duration 0.7168  lr 1.66e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":10613.173452931,"data":"step   1340/5978  epoch 0.45  loss 0.9381  switch 0.2306  duration 0.7075  lr 1.65e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":10639.183882767,"data":"step   1360/5978  epoch 0.46  loss 0.9659  switch 0.2462  duration 0.7198  lr 1.64e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":10664.833540628,"data":"step   1380/5978  epoch 0.46  loss 0.9837  switch 0.2531  duration 0.7306  lr 1.64e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":10690.875055576,"data":"step   1400/5978  epoch 0.47  loss 0.9684  switch 0.2371  duration 0.7313  lr 1.63e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":10717.095624769,"data":"step   1420/5978  epoch 0.48  loss 0.9531  switch 0.2330  duration 0.7201  lr 1.62e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":10742.863540776,"data":"step   1440/5978  epoch 0.48  loss 0.9355  switch 0.2331  duration 0.7025  lr 1.61e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":10768.999189656,"data":"step   1460/5978  epoch 0.49  loss 0.9327  switch 0.2234  duration 0.7093  lr 1.61e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":10795.039482775,"data":"step   1480/5978  epoch 0.50  loss 0.9669  switch 0.2395  duration 0.7274  lr 1.60e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":10821.127355128,"data":"step   1500/5978  epoch 0.50  loss 0.9648  switch 0.2406  duration 0.7242  lr 1.59e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":10843.905111602,"data":"  dev @ step 1500: loss 0.9429 (switch 0.2349, duration 0.7079), mean F1@0.5 0.7508, tuned 0.8009, sigma 0.0796, dur acc 0.6975\n"}
+,{"stream_name":"stdout","time":10871.254319955,"data":"step   1520/5978  epoch 0.51  loss 0.9835  switch 0.2445  duration 0.7390  lr 1.59e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":10897.627865475,"data":"step   1540/5978  epoch 0.52  loss 0.9811  switch 0.2454  duration 0.7358  lr 1.58e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":10924.619555368,"data":"step   1560/5978  epoch 0.52  loss 0.9624  switch 0.2353  duration 0.7272  lr 1.57e-05  1.35s/step\n"}
+,{"stream_name":"stdout","time":10950.827701601,"data":"step   1580/5978  epoch 0.53  loss 0.9571  switch 0.2403  duration 0.7168  lr 1.57e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":10977.960671821,"data":"step   1600/5978  epoch 0.54  loss 0.9671  switch 0.2431  duration 0.7240  lr 1.56e-05  1.36s/step\n"}
+,{"stream_name":"stdout","time":11004.101354556,"data":"step   1620/5978  epoch 0.54  loss 0.9467  switch 0.2288  duration 0.7180  lr 1.55e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":11029.854481115,"data":"step   1640/5978  epoch 0.55  loss 0.9705  switch 0.2400  duration 0.7305  lr 1.54e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":11055.758216816,"data":"step   1660/5978  epoch 0.56  loss 0.9365  switch 0.2245  duration 0.7120  lr 1.54e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":11082.609293263,"data":"step   1680/5978  epoch 0.56  loss 0.9784  switch 0.2346  duration 0.7437  lr 1.53e-05  1.34s/step\n"}
+,{"stream_name":"stdout","time":11108.612523444,"data":"step   1700/5978  epoch 0.57  loss 0.9669  switch 0.2412  duration 0.7257  lr 1.52e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":11134.655345189,"data":"step   1720/5978  epoch 0.58  loss 0.9580  switch 0.2317  duration 0.7264  lr 1.52e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":11160.593899659,"data":"step   1740/5978  epoch 0.58  loss 0.9747  switch 0.2381  duration 0.7366  lr 1.51e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":11186.775580834,"data":"step   1760/5978  epoch 0.59  loss 0.9738  switch 0.2300  duration 0.7438  lr 1.50e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":11212.648046312,"data":"step   1780/5978  epoch 0.60  loss 0.9557  switch 0.2300  duration 0.7256  lr 1.49e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":11238.544971799,"data":"step   1800/5978  epoch 0.60  loss 0.9300  switch 0.2214  duration 0.7085  lr 1.49e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":11264.702581124,"data":"step   1820/5978  epoch 0.61  loss 0.9515  switch 0.2335  duration 0.7179  lr 1.48e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":11290.539267438,"data":"step   1840/5978  epoch 0.62  loss 0.9556  switch 0.2295  duration 0.7261  lr 1.47e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":11316.437518793,"data":"step   1860/5978  epoch 0.62  loss 0.9733  switch 0.2426  duration 0.7307  lr 1.47e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":11342.310574692,"data":"step   1880/5978  epoch 0.63  loss 0.9613  switch 0.2353  duration 0.7260  lr 1.46e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":11368.92440691,"data":"step   1900/5978  epoch 0.64  loss 0.9439  switch 0.2318  duration 0.7120  lr 1.45e-05  1.33s/step\n"}
+,{"stream_name":"stdout","time":11394.867801125,"data":"step   1920/5978  epoch 0.64  loss 0.9742  switch 0.2451  duration 0.7290  lr 1.44e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":11421.148332983,"data":"step   1940/5978  epoch 0.65  loss 0.9384  switch 0.2265  duration 0.7119  lr 1.44e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":11447.210524601,"data":"step   1960/5978  epoch 0.66  loss 0.9390  switch 0.2297  duration 0.7092  lr 1.43e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":11473.224501989,"data":"step   1980/5978  epoch 0.66  loss 0.9584  switch 0.2314  duration 0.7270  lr 1.42e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":11498.859436846,"data":"step   2000/5978  epoch 0.67  loss 0.9230  switch 0.2209  duration 0.7021  lr 1.42e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":11521.692048856,"data":"  dev @ step 2000: loss 0.9334 (switch 0.2290, duration 0.7044), mean F1@0.5 0.7376, tuned 0.8055, sigma 0.0806, dur acc 0.7015\n"}
+,{"stream_name":"stdout","time":11548.727156166,"data":"step   2020/5978  epoch 0.68  loss 0.9605  switch 0.2285  duration 0.7320  lr 1.41e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":11575.322520211,"data":"step   2040/5978  epoch 0.68  loss 0.9565  switch 0.2298  duration 0.7268  lr 1.40e-05  1.33s/step\n"}
+,{"stream_name":"stdout","time":11601.462014431,"data":"step   2060/5978  epoch 0.69  loss 0.9414  switch 0.2356  duration 0.7058  lr 1.39e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":11627.744149831,"data":"step   2080/5978  epoch 0.70  loss 0.9328  switch 0.2197  duration 0.7132  lr 1.39e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":11654.119343817,"data":"step   2100/5978  epoch 0.70  loss 0.9952  switch 0.2401  duration 0.7551  lr 1.38e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":11679.841112427,"data":"step   2120/5978  epoch 0.71  loss 0.9455  switch 0.2352  duration 0.7103  lr 1.37e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":11706.126955858,"data":"step   2140/5978  epoch 0.72  loss 0.9579  switch 0.2448  duration 0.7131  lr 1.37e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":11709.940283364,"data":"fp16 gradient overflow at step 2142; GradScaler skipped the update (loss scale now 16384), 3 so far\n"}
+,{"stream_name":"stdout","time":11733.239605607,"data":"step   2160/5978  epoch 0.72  loss 0.9515  switch 0.2360  duration 0.7156  lr 1.36e-05  1.36s/step\n"}
+,{"stream_name":"stdout","time":11737.237887658,"data":"fp16 gradient overflow at step 2162; GradScaler skipped the update (loss scale now 8192), 4 so far\n"}
+,{"stream_name":"stdout","time":11760.514772549,"data":"step   2180/5978  epoch 0.73  loss 0.9298  switch 0.2264  duration 0.7034  lr 1.35e-05  1.36s/step\n"}
+,{"stream_name":"stdout","time":11785.897798988,"data":"step   2200/5978  epoch 0.74  loss 0.9458  switch 0.2317  duration 0.7141  lr 1.34e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":11811.647188334,"data":"step   2220/5978  epoch 0.74  loss 0.9745  switch 0.2340  duration 0.7405  lr 1.34e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":11837.618497788,"data":"step   2240/5978  epoch 0.75  loss 0.9677  switch 0.2428  duration 0.7249  lr 1.33e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":11863.579995764,"data":"step   2260/5978  epoch 0.76  loss 0.9448  switch 0.2322  duration 0.7126  lr 1.32e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":11890.501099749,"data":"step   2280/5978  epoch 0.76  loss 0.9763  switch 0.2403  duration 0.7361  lr 1.32e-05  1.35s/step\n"}
+,{"stream_name":"stdout","time":11917.255098622,"data":"step   2300/5978  epoch 0.77  loss 0.9622  switch 0.2446  duration 0.7176  lr 1.31e-05  1.34s/step\n"}
+,{"stream_name":"stdout","time":11943.062908154,"data":"step   2320/5978  epoch 0.78  loss 0.9455  switch 0.2328  duration 0.7127  lr 1.30e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":11968.987231576,"data":"step   2340/5978  epoch 0.78  loss 0.9478  switch 0.2322  duration 0.7156  lr 1.29e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":11994.64170823,"data":"step   2360/5978  epoch 0.79  loss 0.9283  switch 0.2285  duration 0.6997  lr 1.29e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":12021.179943604,"data":"step   2380/5978  epoch 0.80  loss 0.9373  switch 0.2267  duration 0.7107  lr 1.28e-05  1.33s/step\n"}
+,{"stream_name":"stdout","time":12047.523744594,"data":"step   2400/5978  epoch 0.80  loss 0.9361  switch 0.2232  duration 0.7129  lr 1.27e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":12060.085595831,"data":"fp16 gradient overflow at step 2409; GradScaler skipped the update (loss scale now 4096), 5 so far\n"}
+,{"stream_name":"stdout","time":12074.280109987,"data":"step   2420/5978  epoch 0.81  loss 0.9192  switch 0.2223  duration 0.6969  lr 1.27e-05  1.34s/step\n"}
+,{"stream_name":"stdout","time":12100.218675657,"data":"step   2440/5978  epoch 0.82  loss 0.9685  switch 0.2448  duration 0.7238  lr 1.26e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":12126.124083495,"data":"step   2460/5978  epoch 0.82  loss 0.9154  switch 0.2233  duration 0.6921  lr 1.25e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":12151.30702457,"data":"step   2480/5978  epoch 0.83  loss 0.9320  switch 0.2158  duration 0.7163  lr 1.24e-05  1.26s/step\n"}
+,{"stream_name":"stdout","time":12177.225333456,"data":"step   2500/5978  epoch 0.84  loss 0.9614  switch 0.2389  duration 0.7225  lr 1.24e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":12199.923709584,"data":"  dev @ step 2500: loss 0.9223 (switch 0.2246, duration 0.6977), mean F1@0.5 0.7420, tuned 0.8088, sigma 0.0806, dur acc 0.7085\n"}
+,{"stream_name":"stdout","time":12227.250703429,"data":"step   2520/5978  epoch 0.84  loss 0.9454  switch 0.2237  duration 0.7217  lr 1.23e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":12253.268024806,"data":"step   2540/5978  epoch 0.85  loss 0.9469  switch 0.2289  duration 0.7180  lr 1.22e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":12279.532862257,"data":"step   2560/5978  epoch 0.86  loss 0.9463  switch 0.2210  duration 0.7253  lr 1.22e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":12306.228538363,"data":"step   2580/5978  epoch 0.86  loss 0.9485  switch 0.2315  duration 0.7170  lr 1.21e-05  1.33s/step\n"}
+,{"stream_name":"stdout","time":12332.067387252,"data":"step   2600/5978  epoch 0.87  loss 0.9243  switch 0.2269  duration 0.6973  lr 1.20e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":12357.990033162,"data":"step   2620/5978  epoch 0.88  loss 0.9158  switch 0.2159  duration 0.6999  lr 1.20e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":12383.96879001,"data":"step   2640/5978  epoch 0.89  loss 0.9690  switch 0.2427  duration 0.7264  lr 1.19e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":12409.960291955,"data":"step   2660/5978  epoch 0.89  loss 0.9372  switch 0.2274  duration 0.7098  lr 1.18e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":12436.24780372,"data":"step   2680/5978  epoch 0.90  loss 0.9251  switch 0.2221  duration 0.7030  lr 1.17e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":12462.418186369,"data":"step   2700/5978  epoch 0.91  loss 0.9382  switch 0.2374  duration 0.7008  lr 1.17e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":12488.00682478,"data":"step   2720/5978  epoch 0.91  loss 0.9279  switch 0.2272  duration 0.7007  lr 1.16e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":12514.086089439,"data":"step   2740/5978  epoch 0.92  loss 0.9340  switch 0.2204  duration 0.7136  lr 1.15e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":12540.105468658,"data":"step   2760/5978  epoch 0.93  loss 0.9143  switch 0.2165  duration 0.6978  lr 1.15e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":12565.985452099,"data":"step   2780/5978  epoch 0.93  loss 0.9562  switch 0.2303  duration 0.7258  lr 1.14e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":12591.764672986,"data":"step   2800/5978  epoch 0.94  loss 0.9769  switch 0.2392  duration 0.7378  lr 1.13e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":12617.164633025,"data":"step   2820/5978  epoch 0.95  loss 0.9137  switch 0.2148  duration 0.6990  lr 1.12e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":12642.305833471,"data":"step   2840/5978  epoch 0.95  loss 0.9082  switch 0.2193  duration 0.6889  lr 1.12e-05  1.26s/step\n"}
+,{"stream_name":"stdout","time":12668.842330845,"data":"step   2860/5978  epoch 0.96  loss 0.9522  switch 0.2333  duration 0.7189  lr 1.11e-05  1.33s/step\n"}
+,{"stream_name":"stdout","time":12694.981348242,"data":"step   2880/5978  epoch 0.97  loss 0.9495  switch 0.2292  duration 0.7203  lr 1.10e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":12720.784932733,"data":"step   2900/5978  epoch 0.97  loss 0.9198  switch 0.2299  duration 0.6899  lr 1.10e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":12746.994157187,"data":"step   2920/5978  epoch 0.98  loss 0.9360  switch 0.2206  duration 0.7154  lr 1.09e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":12773.137606332,"data":"step   2940/5978  epoch 0.99  loss 0.9280  switch 0.2287  duration 0.6993  lr 1.08e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":12799.304140424,"data":"step   2960/5978  epoch 0.99  loss 0.9006  switch 0.2108  duration 0.6898  lr 1.07e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":12825.697570021,"data":"step   2980/5978  epoch 1.00  loss 0.9645  switch 0.2397  duration 0.7249  lr 1.07e-05  1.32s/step\n"}
+,{"stream_name":"stdout","time":12853.030896557,"data":"  dev @ step 2984: loss 0.9147 (switch 0.2213, duration 0.6934), mean F1@0.5 0.7422, tuned 0.8115, sigma 0.0776, dur acc 0.7075\n"}
+,{"stream_name":"stdout","time":12875.338447669,"data":"step   3000/5978  epoch 1.01  loss 0.8773  switch 0.2041  duration 0.6732  lr 1.06e-05  1.05s/step\n"}
+,{"stream_name":"stdout","time":12898.114290891,"data":"  dev @ step 3000: loss 0.9291 (switch 0.2271, duration 0.7020), mean F1@0.5 0.7528, tuned 0.8112, sigma 0.0752, dur acc 0.7115\n"}
+,{"stream_name":"stdout","time":12923.691141207,"data":"step   3020/5978  epoch 1.01  loss 0.8222  switch 0.1820  duration 0.6402  lr 1.05e-05  1.28s/step\n"}
+,{"stream_name":"stdout","time":12949.113660223,"data":"step   3040/5978  epoch 1.02  loss 0.8504  switch 0.2013  duration 0.6491  lr 1.05e-05  1.27s/step\n"}
+,{"stream_name":"stdout","time":12974.935755744,"data":"step   3060/5978  epoch 1.03  loss 0.8266  switch 0.1921  duration 0.6344  lr 1.04e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":13001.192764559,"data":"step   3080/5978  epoch 1.03  loss 0.7841  switch 0.1860  duration 0.5982  lr 1.03e-05  1.31s/step\n"}
+,{"stream_name":"stdout","time":13027.131905492,"data":"step   3100/5978  epoch 1.04  loss 0.8217  switch 0.1965  duration 0.6252  lr 1.02e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":13053.746383472,"data":"step   3120/5978  epoch 1.05  loss 0.8335  switch 0.1945  duration 0.6390  lr 1.02e-05  1.33s/step\n"}
+,{"stream_name":"stdout","time":13079.650646504,"data":"step   3140/5978  epoch 1.05  loss 0.8328  switch 0.1920  duration 0.6408  lr 1.01e-05  1.29s/step\n"}
+,{"stream_name":"stdout","time":13105.697049143,"data":"step   3160/5978  epoch 1.06  loss 0.8115  switch 0.1810  duration 0.6305  lr 1.00e-05  1.30s/step\n"}
+,{"stream_name":"stdout","time":13131.983125681,"data":"step   3180/5978  epoch 1.07  loss 0.8274  switch 0.1938  duration 0.6336  lr 9.96e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":13157.594060983,"data":"step   3200/5978  epoch 1.07  loss 0.8093  switch 0.1899  duration 0.6194  lr 9.89e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":13183.578881789,"data":"step   3220/5978  epoch 1.08  loss 0.8062  switch 0.1843  duration 0.6219  lr 9.81e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":13210.557301973,"data":"step   3240/5978  epoch 1.09  loss 0.8348  switch 0.1860  duration 0.6488  lr 9.74e-06  1.35s/step\n"}
+,{"stream_name":"stdout","time":13236.995396867,"data":"step   3260/5978  epoch 1.09  loss 0.8212  switch 0.1876  duration 0.6336  lr 9.67e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":13262.983804261,"data":"step   3280/5978  epoch 1.10  loss 0.8167  switch 0.1916  duration 0.6252  lr 9.60e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":13288.788239824,"data":"step   3300/5978  epoch 1.11  loss 0.8303  switch 0.1961  duration 0.6342  lr 9.53e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":13314.874286474,"data":"step   3320/5978  epoch 1.11  loss 0.8124  switch 0.1820  duration 0.6304  lr 9.46e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":13341.002559524,"data":"step   3340/5978  epoch 1.12  loss 0.8223  switch 0.1951  duration 0.6272  lr 9.39e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":13366.616174669,"data":"step   3360/5978  epoch 1.13  loss 0.8261  switch 0.1979  duration 0.6283  lr 9.32e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":13392.710359411,"data":"step   3380/5978  epoch 1.13  loss 0.8110  switch 0.2047  duration 0.6063  lr 9.25e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":13418.506106844,"data":"step   3400/5978  epoch 1.14  loss 0.8231  switch 0.1890  duration 0.6341  lr 9.17e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":13444.441533686,"data":"step   3420/5978  epoch 1.15  loss 0.8156  switch 0.1870  duration 0.6286  lr 9.10e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":13470.565947727,"data":"step   3440/5978  epoch 1.15  loss 0.8092  switch 0.1819  duration 0.6273  lr 9.03e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":13496.883706479,"data":"step   3460/5978  epoch 1.16  loss 0.7921  switch 0.1889  duration 0.6032  lr 8.96e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":13522.167091435,"data":"step   3480/5978  epoch 1.17  loss 0.8115  switch 0.1949  duration 0.6166  lr 8.89e-06  1.26s/step\n"}
+,{"stream_name":"stdout","time":13547.817105357,"data":"step   3500/5978  epoch 1.17  loss 0.8360  switch 0.1954  duration 0.6406  lr 8.82e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":13570.55539183,"data":"  dev @ step 3500: loss 0.9306 (switch 0.2270, duration 0.7035), mean F1@0.5 0.7445, tuned 0.8101, sigma 0.0736, dur acc 0.7054\n"}
+,{"stream_name":"stdout","time":13596.901912107,"data":"step   3520/5978  epoch 1.18  loss 0.8263  switch 0.1909  duration 0.6355  lr 8.75e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":13622.448954102,"data":"step   3540/5978  epoch 1.19  loss 0.7790  switch 0.1801  duration 0.5989  lr 8.68e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":13648.287146244,"data":"step   3560/5978  epoch 1.19  loss 0.8426  switch 0.2012  duration 0.6414  lr 8.60e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":13673.520170367,"data":"step   3580/5978  epoch 1.20  loss 0.7944  switch 0.1853  duration 0.6091  lr 8.53e-06  1.26s/step\n"}
+,{"stream_name":"stdout","time":13698.696836693,"data":"step   3600/5978  epoch 1.21  loss 0.8199  switch 0.1949  duration 0.6250  lr 8.46e-06  1.26s/step\n"}
+,{"stream_name":"stdout","time":13724.444621094,"data":"step   3620/5978  epoch 1.21  loss 0.7948  switch 0.1909  duration 0.6038  lr 8.39e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":13750.294535017,"data":"step   3640/5978  epoch 1.22  loss 0.8360  switch 0.1913  duration 0.6447  lr 8.32e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":13776.099587275,"data":"step   3660/5978  epoch 1.23  loss 0.8373  switch 0.1940  duration 0.6432  lr 8.25e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":13801.721156191,"data":"step   3680/5978  epoch 1.23  loss 0.8278  switch 0.1913  duration 0.6364  lr 8.18e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":13827.633937061,"data":"step   3700/5978  epoch 1.24  loss 0.8081  switch 0.1916  duration 0.6164  lr 8.11e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":13853.490194526,"data":"step   3720/5978  epoch 1.25  loss 0.7894  switch 0.1816  duration 0.6078  lr 8.04e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":13879.48675026,"data":"step   3740/5978  epoch 1.25  loss 0.8432  switch 0.1993  duration 0.6439  lr 7.96e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":13905.336663941,"data":"step   3760/5978  epoch 1.26  loss 0.8047  switch 0.1847  duration 0.6199  lr 7.89e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":13931.46544303,"data":"step   3780/5978  epoch 1.27  loss 0.8018  switch 0.1879  duration 0.6139  lr 7.82e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":13956.917737094,"data":"step   3800/5978  epoch 1.27  loss 0.8196  switch 0.1901  duration 0.6295  lr 7.75e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":13982.969566043,"data":"step   3820/5978  epoch 1.28  loss 0.8077  switch 0.1826  duration 0.6251  lr 7.68e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":14008.748554049,"data":"step   3840/5978  epoch 1.29  loss 0.7849  switch 0.1786  duration 0.6064  lr 7.61e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":14034.916071153,"data":"step   3860/5978  epoch 1.29  loss 0.7937  switch 0.1836  duration 0.6101  lr 7.54e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":14060.70866386,"data":"step   3880/5978  epoch 1.30  loss 0.8241  switch 0.1953  duration 0.6288  lr 7.47e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":14086.854371458,"data":"step   3900/5978  epoch 1.31  loss 0.8053  switch 0.1894  duration 0.6159  lr 7.40e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":14112.55170005,"data":"step   3920/5978  epoch 1.31  loss 0.8120  switch 0.1870  duration 0.6250  lr 7.32e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":14138.672643756,"data":"step   3940/5978  epoch 1.32  loss 0.8113  switch 0.1870  duration 0.6243  lr 7.25e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":14165.048464603,"data":"step   3960/5978  epoch 1.33  loss 0.8127  switch 0.1883  duration 0.6243  lr 7.18e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":14190.501996881,"data":"step   3980/5978  epoch 1.33  loss 0.8115  switch 0.1806  duration 0.6309  lr 7.11e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":14216.227798054,"data":"step   4000/5978  epoch 1.34  loss 0.7823  switch 0.1745  duration 0.6078  lr 7.04e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":14238.980111299,"data":"  dev @ step 4000: loss 0.9372 (switch 0.2287, duration 0.7085), mean F1@0.5 0.7474, tuned 0.8109, sigma 0.0727, dur acc 0.7072\n"}
+,{"stream_name":"stdout","time":14265.07235099,"data":"step   4020/5978  epoch 1.35  loss 0.7961  switch 0.1787  duration 0.6173  lr 6.97e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":14291.396101658,"data":"step   4040/5978  epoch 1.35  loss 0.8173  switch 0.1817  duration 0.6355  lr 6.90e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":14316.994846137,"data":"step   4060/5978  epoch 1.36  loss 0.8287  switch 0.1869  duration 0.6418  lr 6.83e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":14342.657128676,"data":"step   4080/5978  epoch 1.37  loss 0.8021  switch 0.1888  duration 0.6133  lr 6.75e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":14368.723019864,"data":"step   4100/5978  epoch 1.37  loss 0.7733  switch 0.1767  duration 0.5965  lr 6.68e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":14394.990115299,"data":"step   4120/5978  epoch 1.38  loss 0.7956  switch 0.1770  duration 0.6186  lr 6.61e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":14421.144211624,"data":"step   4140/5978  epoch 1.39  loss 0.7912  switch 0.1856  duration 0.6056  lr 6.54e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":14447.827251399,"data":"step   4160/5978  epoch 1.39  loss 0.8206  switch 0.1914  duration 0.6291  lr 6.47e-06  1.33s/step\n"}
+,{"stream_name":"stdout","time":14474.14516456,"data":"step   4180/5978  epoch 1.40  loss 0.7921  switch 0.1855  duration 0.6066  lr 6.40e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":14500.637847888,"data":"step   4200/5978  epoch 1.41  loss 0.7762  switch 0.1810  duration 0.5952  lr 6.33e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":14526.57506381,"data":"step   4220/5978  epoch 1.41  loss 0.8201  switch 0.1932  duration 0.6269  lr 6.26e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":14552.686094384,"data":"step   4240/5978  epoch 1.42  loss 0.7889  switch 0.1862  duration 0.6027  lr 6.19e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":14578.677891306,"data":"step   4260/5978  epoch 1.43  loss 0.8450  switch 0.1928  duration 0.6522  lr 6.11e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":14605.027020567,"data":"step   4280/5978  epoch 1.43  loss 0.7985  switch 0.1928  duration 0.6057  lr 6.04e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":14630.782943508,"data":"step   4300/5978  epoch 1.44  loss 0.7959  switch 0.1806  duration 0.6153  lr 5.97e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":14656.672486034,"data":"step   4320/5978  epoch 1.45  loss 0.7958  switch 0.1769  duration 0.6189  lr 5.90e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":14682.11410236,"data":"step   4340/5978  epoch 1.45  loss 0.7827  switch 0.1787  duration 0.6040  lr 5.83e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":14708.443804004,"data":"step   4360/5978  epoch 1.46  loss 0.7969  switch 0.1829  duration 0.6140  lr 5.76e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":14734.31436214,"data":"step   4380/5978  epoch 1.47  loss 0.8018  switch 0.1866  duration 0.6153  lr 5.69e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":14760.503938172,"data":"step   4400/5978  epoch 1.47  loss 0.8080  switch 0.1866  duration 0.6214  lr 5.62e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":14787.098381864,"data":"step   4420/5978  epoch 1.48  loss 0.7967  switch 0.1798  duration 0.6169  lr 5.54e-06  1.33s/step\n"}
+,{"stream_name":"stdout","time":14812.906821702,"data":"step   4440/5978  epoch 1.49  loss 0.8230  switch 0.1935  duration 0.6295  lr 5.47e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":14839.245242349,"data":"step   4460/5978  epoch 1.49  loss 0.8142  switch 0.1895  duration 0.6247  lr 5.40e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":14865.388338928,"data":"step   4480/5978  epoch 1.50  loss 0.8209  switch 0.1886  duration 0.6323  lr 5.33e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":14890.875221832,"data":"step   4500/5978  epoch 1.51  loss 0.7893  switch 0.1798  duration 0.6095  lr 5.26e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":14913.539573322,"data":"  dev @ step 4500: loss 0.9467 (switch 0.2303, duration 0.7164), mean F1@0.5 0.7516, tuned 0.8114, sigma 0.0704, dur acc 0.7060\n"}
+,{"stream_name":"stdout","time":14939.515031157,"data":"step   4520/5978  epoch 1.51  loss 0.8104  switch 0.1880  duration 0.6224  lr 5.19e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":14965.436483435,"data":"step   4540/5978  epoch 1.52  loss 0.7864  switch 0.1733  duration 0.6131  lr 5.12e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":14991.3499593,"data":"step   4560/5978  epoch 1.53  loss 0.8014  switch 0.1819  duration 0.6195  lr 5.05e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":15017.270373389,"data":"step   4580/5978  epoch 1.53  loss 0.7818  switch 0.1785  duration 0.6033  lr 4.98e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":15044.034472536,"data":"step   4600/5978  epoch 1.54  loss 0.8000  switch 0.1842  duration 0.6159  lr 4.90e-06  1.34s/step\n"}
+,{"stream_name":"stdout","time":15069.804692674,"data":"step   4620/5978  epoch 1.55  loss 0.8144  switch 0.1901  duration 0.6242  lr 4.83e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":15095.403825472,"data":"step   4640/5978  epoch 1.55  loss 0.7975  switch 0.1816  duration 0.6160  lr 4.76e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":15121.523033636,"data":"step   4660/5978  epoch 1.56  loss 0.7994  switch 0.1865  duration 0.6129  lr 4.69e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":15148.159722839,"data":"step   4680/5978  epoch 1.57  loss 0.8360  switch 0.2028  duration 0.6333  lr 4.62e-06  1.33s/step\n"}
+,{"stream_name":"stdout","time":15174.103635979,"data":"step   4700/5978  epoch 1.57  loss 0.8218  switch 0.1905  duration 0.6314  lr 4.55e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":15199.899402344,"data":"step   4720/5978  epoch 1.58  loss 0.7923  switch 0.1796  duration 0.6128  lr 4.48e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":15225.606050664,"data":"step   4740/5978  epoch 1.59  loss 0.8128  switch 0.1933  duration 0.6195  lr 4.41e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":15251.351815024,"data":"step   4760/5978  epoch 1.59  loss 0.8181  switch 0.1921  duration 0.6261  lr 4.33e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":15277.099819808,"data":"step   4780/5978  epoch 1.60  loss 0.7911  switch 0.1825  duration 0.6085  lr 4.26e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":15302.953315466,"data":"step   4800/5978  epoch 1.61  loss 0.8058  switch 0.1906  duration 0.6152  lr 4.19e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":15329.039178107,"data":"step   4820/5978  epoch 1.61  loss 0.7954  switch 0.1810  duration 0.6144  lr 4.12e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":15354.726893372,"data":"step   4840/5978  epoch 1.62  loss 0.7916  switch 0.1794  duration 0.6123  lr 4.05e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":15380.787816377,"data":"step   4860/5978  epoch 1.63  loss 0.7996  switch 0.1867  duration 0.6129  lr 3.98e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":15406.998518858,"data":"step   4880/5978  epoch 1.63  loss 0.7960  switch 0.1826  duration 0.6133  lr 3.91e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":15433.542047313,"data":"step   4900/5978  epoch 1.64  loss 0.7944  switch 0.1836  duration 0.6108  lr 3.84e-06  1.33s/step\n"}
+,{"stream_name":"stdout","time":15459.481607161,"data":"step   4920/5978  epoch 1.65  loss 0.8032  switch 0.1857  duration 0.6175  lr 3.77e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":15485.123877255,"data":"step   4940/5978  epoch 1.65  loss 0.7703  switch 0.1773  duration 0.5929  lr 3.69e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":15510.567370657,"data":"step   4960/5978  epoch 1.66  loss 0.7851  switch 0.1867  duration 0.5985  lr 3.62e-06  1.27s/step\n"}
+,{"stream_name":"stdout","time":15537.01760732,"data":"step   4980/5978  epoch 1.67  loss 0.8092  switch 0.1856  duration 0.6236  lr 3.55e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":15563.096100644,"data":"step   5000/5978  epoch 1.67  loss 0.7994  switch 0.1838  duration 0.6156  lr 3.48e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":15585.815097775,"data":"  dev @ step 5000: loss 0.9436 (switch 0.2269, duration 0.7167), mean F1@0.5 0.7445, tuned 0.8119, sigma 0.0729, dur acc 0.7063\n"}
+,{"stream_name":"stdout","time":15613.521897001,"data":"step   5020/5978  epoch 1.68  loss 0.8101  switch 0.1935  duration 0.6167  lr 3.41e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":15639.785706942,"data":"step   5040/5978  epoch 1.69  loss 0.7881  switch 0.1827  duration 0.6054  lr 3.34e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":15666.081538453,"data":"step   5060/5978  epoch 1.69  loss 0.7900  switch 0.1830  duration 0.6070  lr 3.27e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":15692.010646358,"data":"step   5080/5978  epoch 1.70  loss 0.7998  switch 0.1890  duration 0.6109  lr 3.20e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":15717.676666204,"data":"step   5100/5978  epoch 1.71  loss 0.7854  switch 0.1760  duration 0.6095  lr 3.12e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":15743.847123613,"data":"step   5120/5978  epoch 1.71  loss 0.7523  switch 0.1749  duration 0.5774  lr 3.05e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":15770.248547189,"data":"step   5140/5978  epoch 1.72  loss 0.7684  switch 0.1759  duration 0.5924  lr 2.98e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":15795.950113164,"data":"step   5160/5978  epoch 1.73  loss 0.8102  switch 0.1895  duration 0.6207  lr 2.91e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":15822.431132185,"data":"step   5180/5978  epoch 1.73  loss 0.7944  switch 0.1911  duration 0.6033  lr 2.84e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":15848.300056567,"data":"step   5200/5978  epoch 1.74  loss 0.7788  switch 0.1800  duration 0.5987  lr 2.77e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":15874.532010798,"data":"step   5220/5978  epoch 1.75  loss 0.8281  switch 0.1944  duration 0.6337  lr 2.70e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":15900.485242897,"data":"step   5240/5978  epoch 1.75  loss 0.7934  switch 0.1822  duration 0.6112  lr 2.63e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":15927.152027688,"data":"step   5260/5978  epoch 1.76  loss 0.7800  switch 0.1739  duration 0.6061  lr 2.56e-06  1.33s/step\n"}
+,{"stream_name":"stdout","time":15953.168665935,"data":"step   5280/5978  epoch 1.77  loss 0.7758  switch 0.1799  duration 0.5960  lr 2.48e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":15979.086016948,"data":"step   5300/5978  epoch 1.77  loss 0.8085  switch 0.1871  duration 0.6214  lr 2.41e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":16004.845041057,"data":"step   5320/5978  epoch 1.78  loss 0.8179  switch 0.1953  duration 0.6226  lr 2.34e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":16031.108962453,"data":"step   5340/5978  epoch 1.79  loss 0.7842  switch 0.1773  duration 0.6068  lr 2.27e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":16056.797915188,"data":"step   5360/5978  epoch 1.80  loss 0.7862  switch 0.1812  duration 0.6051  lr 2.20e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":16082.868166008,"data":"step   5380/5978  epoch 1.80  loss 0.8115  switch 0.1949  duration 0.6167  lr 2.13e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":16109.093753092,"data":"step   5400/5978  epoch 1.81  loss 0.8121  switch 0.1887  duration 0.6234  lr 2.06e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":16136.058770866,"data":"step   5420/5978  epoch 1.82  loss 0.7931  switch 0.1868  duration 0.6063  lr 1.99e-06  1.35s/step\n"}
+,{"stream_name":"stdout","time":16161.606094485,"data":"step   5440/5978  epoch 1.82  loss 0.7863  switch 0.1845  duration 0.6017  lr 1.91e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":16187.488903068,"data":"step   5460/5978  epoch 1.83  loss 0.8011  switch 0.1837  duration 0.6174  lr 1.84e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":16213.687733845,"data":"step   5480/5978  epoch 1.84  loss 0.7875  switch 0.1840  duration 0.6035  lr 1.77e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":16239.433209343,"data":"step   5500/5978  epoch 1.84  loss 0.7700  switch 0.1757  duration 0.5943  lr 1.70e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":16262.297392494,"data":"  dev @ step 5500: loss 0.9439 (switch 0.2279, duration 0.7160), mean F1@0.5 0.7500, tuned 0.8123, sigma 0.0716, dur acc 0.7049\n"}
+,{"stream_name":"stdout","time":16289.630247272,"data":"step   5520/5978  epoch 1.85  loss 0.8062  switch 0.1830  duration 0.6232  lr 1.63e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":16315.814369248,"data":"step   5540/5978  epoch 1.86  loss 0.7968  switch 0.1808  duration 0.6160  lr 1.56e-06  1.31s/step\n"}
+,{"stream_name":"stdout","time":16341.600641107,"data":"step   5560/5978  epoch 1.86  loss 0.7764  switch 0.1803  duration 0.5960  lr 1.49e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":16367.226740411,"data":"step   5580/5978  epoch 1.87  loss 0.8028  switch 0.1834  duration 0.6194  lr 1.42e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":16392.831917557,"data":"step   5600/5978  epoch 1.88  loss 0.7926  switch 0.1916  duration 0.6010  lr 1.35e-06  1.28s/step\n"}
+,{"stream_name":"stdout","time":16418.741834125,"data":"step   5620/5978  epoch 1.88  loss 0.7987  switch 0.1851  duration 0.6136  lr 1.27e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":16444.480939884,"data":"step   5640/5978  epoch 1.89  loss 0.7774  switch 0.1841  duration 0.5933  lr 1.20e-06  1.29s/step\n"}
+,{"stream_name":"stdout","time":16470.401155101,"data":"step   5660/5978  epoch 1.90  loss 0.7742  switch 0.1694  duration 0.6048  lr 1.13e-06  1.30s/step\n"}
+,{"stream_name":"stdout","time":16496.858383779,"data":"step   5680/5978  epoch 1.90  loss 0.7810  switch 0.1817  duration 0.5994  lr 1.06e-06  1.32s/step\n"}
+,{"stream_name":"stdout","time":16522.383806552,"data":"step   5700/5978  epoch 1.91  loss 0.7941  switch 0.1852  duration 0.6089  lr 9.89e-07  1.28s/step\n"}
+,{"stream_name":"stdout","time":16548.379534304,"data":"step   5720/5978  epoch 1.92  loss 0.7967  switch 0.1818  duration 0.6150  lr 9.18e-07  1.30s/step\n"}
+,{"stream_name":"stdout","time":16574.487474332,"data":"step   5740/5978  epoch 1.92  loss 0.8075  switch 0.1813  duration 0.6263  lr 8.47e-07  1.30s/step\n"}
+,{"stream_name":"stdout","time":16600.527994681,"data":"step   5760/5978  epoch 1.93  loss 0.7813  switch 0.1826  duration 0.5987  lr 7.76e-07  1.30s/step\n"}
+,{"stream_name":"stdout","time":16626.80621371,"data":"step   5780/5978  epoch 1.94  loss 0.7633  switch 0.1656  duration 0.5977  lr 7.05e-07  1.31s/step\n"}
+,{"stream_name":"stdout","time":16652.305793296,"data":"step   5800/5978  epoch 1.94  loss 0.7407  switch 0.1732  duration 0.5675  lr 6.33e-07  1.27s/step\n"}
+,{"stream_name":"stdout","time":16678.543054397,"data":"step   5820/5978  epoch 1.95  loss 0.7770  switch 0.1905  duration 0.5865  lr 5.62e-07  1.31s/step\n"}
+,{"stream_name":"stdout","time":16705.37475525,"data":"step   5840/5978  epoch 1.96  loss 0.7910  switch 0.1844  duration 0.6067  lr 4.91e-07  1.34s/step\n"}
+,{"stream_name":"stdout","time":16731.09363467,"data":"step   5860/5978  epoch 1.96  loss 0.7899  switch 0.1805  duration 0.6094  lr 4.20e-07  1.29s/step\n"}
+,{"stream_name":"stdout","time":16757.2296779,"data":"step   5880/5978  epoch 1.97  loss 0.7804  switch 0.1779  duration 0.6026  lr 3.49e-07  1.31s/step\n"}
+,{"stream_name":"stdout","time":16783.386568649,"data":"step   5900/5978  epoch 1.98  loss 0.8033  switch 0.1799  duration 0.6234  lr 2.78e-07  1.31s/step\n"}
+,{"stream_name":"stdout","time":16809.125835465,"data":"step   5920/5978  epoch 1.98  loss 0.7797  switch 0.1877  duration 0.5920  lr 2.06e-07  1.29s/step\n"}
+,{"stream_name":"stdout","time":16834.940282436,"data":"step   5940/5978  epoch 1.99  loss 0.7983  switch 0.1854  duration 0.6129  lr 1.35e-07  1.29s/step\n"}
+,{"stream_name":"stdout","time":16861.216463863,"data":"step   5960/5978  epoch 2.00  loss 0.7948  switch 0.1801  duration 0.6147  lr 6.41e-08  1.31s/step\n"}
+,{"stream_name":"stdout","time":16900.301312756,"data":"  dev @ step 5973: loss 0.9388 (switch 0.2270, duration 0.7118), mean F1@0.5 0.7464, tuned 0.8126, sigma 0.0713, dur acc 0.7077\n"}
+,{"stream_name":"stdout","time":16901.578994703,"data":"training finished: 5973 steps in 134.8 min (1.35 s/step), 0 steps dropped for a non-finite loss, 5 fp16 steps skipped by GradScaler (final loss scale 8192), peak GPU memory [10.21, 0.0] GB\n"}
+,{"stream_name":"stdout","time":17260.857557228,"data":"\n"}
+,{"stream_name":"stdout","time":17260.857596913,"data":"# b_seed2: test split\n"}
+,{"stream_name":"stdout","time":17260.857602578,"data":"\n"}
+,{"stream_name":"stdout","time":17260.857606855,"data":"| pair | switch_rate_% | threshold | P | R | F1 | F1_at_0.5 | dur_acc | F1_macro_by_type |\n"}
+,{"stream_name":"stdout","time":17260.85761144,"data":"|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":17260.857622403,"data":"| Arabic_eng | 12.94 | 0.85 | 0.8794 | 0.8161 | 0.8466 | 0.7802 | 0.6959 | 0.8527 |\n"}
+,{"stream_name":"stdout","time":17260.857625744,"data":"| Can_Eng | 12.64 | 0.8 | 0.7381 | 0.6904 | 0.7135 | 0.6333 | 0.6594 | 0.7146 |\n"}
+,{"stream_name":"stdout","time":17260.857628823,"data":"| Chinese_eng | 10.62 | 0.85 | 0.8773 | 0.829 | 0.8525 | 0.7882 | 0.7534 | 0.8597 |\n"}
+,{"stream_name":"stdout","time":17260.857631884,"data":"| French_eng | 11.04 | 0.85 | 0.8929 | 0.8315 | 0.8611 | 0.8189 | 0.7474 | 0.8511 |\n"}
+,{"stream_name":"stdout","time":17260.857659403,"data":"| German_Eng | 11.68 | 0.8 | 0.8247 | 0.821 | 0.8228 | 0.7834 | 0.7135 | 0.8267 |\n"}
+,{"stream_name":"stdout","time":17260.85766388,"data":"| German_French | 10.89 | 0.85 | 0.8431 | 0.7828 | 0.8118 | 0.735 | 0.6684 | 0.8121 |\n"}
+,{"stream_name":"stdout","time":17260.857668012,"data":"| Hindi_eng | 23.72 | 0.8 | 0.6785 | 0.8032 | 0.7356 | 0.6964 | 0.6362 | 0.7402 |\n"}
+,{"stream_name":"stdout","time":17260.857671366,"data":"| Italian_eng | 10.77 | 0.85 | 0.8593 | 0.8155 | 0.8368 | 0.7765 | 0.7436 | 0.8347 |\n"}
+,{"stream_name":"stdout","time":17260.857674988,"data":"| Japanese_eng | 8.56 | 0.85 | 0.9068 | 0.8685 | 0.8872 | 0.8342 | 0.8423 | 0.8892 |\n"}
+,{"stream_name":"stdout","time":17260.857678904,"data":"| Korean_eng | 14.02 | 0.85 | 0.913 | 0.8798 | 0.8961 | 0.8344 | 0.7035 | 0.9013 |\n"}
+,{"stream_name":"stdout","time":17260.857682993,"data":"| Malay_eng | 15.59 | 0.8 | 0.7414 | 0.7195 | 0.7303 | 0.6517 | 0.6378 | 0.7404 |\n"}
+,{"stream_name":"stdout","time":17260.857686401,"data":"| Philippines_eng | 20.33 | 0.75 | 0.6032 | 0.7791 | 0.68 | 0.6292 | 0.6105 | 0.682 |\n"}
+,{"stream_name":"stdout","time":17260.857689703,"data":"| Russian_eng | 12.76 | 0.85 | 0.8486 | 0.7818 | 0.8139 | 0.736 | 0.6846 | 0.8089 |\n"}
+,{"stream_name":"stdout","time":17260.857693025,"data":"| Spanish_eng | 12.05 | 0.85 | 0.8466 | 0.8047 | 0.8251 | 0.7577 | 0.7118 | 0.8269 |\n"}
+,{"stream_name":"stdout","time":17260.857698053,"data":"| Vietnamese_eng | 11.18 | 0.85 | 0.8395 | 0.7693 | 0.8029 | 0.7289 | 0.7502 | 0.8099 |\n"}
+,{"stream_name":"stdout","time":17260.857701582,"data":"\n"}
+,{"stream_name":"stdout","time":17260.857704781,"data":"Mean Anticipatory F1 = 0.8077, sigma = 0.0624 (min 0.680 Philippines_eng, max 0.896 Korean_eng); mean F1 at threshold 0.5 = 0.7456; duration accuracy at true switches = 0.7039; macro F1 by switch type = 0.8100.\n"}
+,{"stream_name":"stdout","time":17260.857709887,"data":"\n"}
+,{"stream_name":"stdout","time":17260.857823965,"data":"wrote /kaggle/working/runs/b_seed2/summary.json\n"}
+,{"stream_name":"stdout","time":17263.935101091,"data":"$ /usr/bin/python3 evaluate.py --run_dir /kaggle/working/runs/b_seed2 --split test --save_predictions 1\n"}
+,{"stream_name":"stderr","time":17274.576797965,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights:  86%|████████▌ | 249/290 [00:00\u003c00:00, 2488.09it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 2534.93it/s]\n"}
+,{"stream_name":"stdout","time":17468.929350878,"data":"Qwen/Qwen2.5-0.5B (Qwen2Model, causal by construction), 24 layers, hidden 896, 494.0M parameters, 494.0M trainable\n"}
+,{"stream_name":"stdout","time":17468.929395992,"data":"wrote /kaggle/working/runs/b_seed2/test_predictions.csv.gz\n"}
+,{"stream_name":"stdout","time":17468.929399916,"data":"| pair | threshold | P | R | F1 | F1_at_0.5 | dur_acc | F1_macro_by_type |\n"}
+,{"stream_name":"stdout","time":17468.929403067,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":17468.929406118,"data":"| Arabic_eng | 0.85 | 0.879 | 0.8161 | 0.8464 | 0.7804 | 0.6959 | 0.8526 |\n"}
+,{"stream_name":"stdout","time":17468.929409053,"data":"| Can_Eng | 0.8 | 0.7379 | 0.6902 | 0.7132 | 0.6334 | 0.6594 | 0.7143 |\n"}
+,{"stream_name":"stdout","time":17468.929411972,"data":"| Chinese_eng | 0.85 | 0.8773 | 0.829 | 0.8525 | 0.7886 | 0.7534 | 0.8597 |\n"}
+,{"stream_name":"stdout","time":17468.929414872,"data":"| French_eng | 0.85 | 0.8931 | 0.8315 | 0.8612 | 0.8189 | 0.7472 | 0.8512 |\n"}
+,{"stream_name":"stdout","time":17468.929417721,"data":"| German_Eng | 0.8 | 0.8247 | 0.821 | 0.8228 | 0.7834 | 0.7135 | 0.8267 |\n"}
+,{"stream_name":"stdout","time":17468.929432068,"data":"| German_French | 0.85 | 0.8432 | 0.7833 | 0.8121 | 0.7351 | 0.6689 | 0.8123 |\n"}
+,{"stream_name":"stdout","time":17468.929434604,"data":"| Hindi_eng | 0.8 | 0.6784 | 0.8033 | 0.7356 | 0.6964 | 0.6362 | 0.7401 |\n"}
+,{"stream_name":"stdout","time":17468.929436855,"data":"| Italian_eng | 0.85 | 0.8594 | 0.8159 | 0.8371 | 0.7766 | 0.7438 | 0.835 |\n"}
+,{"stream_name":"stdout","time":17468.929439098,"data":"| Japanese_eng | 0.85 | 0.9068 | 0.8687 | 0.8873 | 0.8342 | 0.8421 | 0.8893 |\n"}
+,{"stream_name":"stdout","time":17468.929441425,"data":"| Korean_eng | 0.85 | 0.913 | 0.8798 | 0.8961 | 0.8342 | 0.7037 | 0.9013 |\n"}
+,{"stream_name":"stdout","time":17468.929443648,"data":"| Malay_eng | 0.8 | 0.7413 | 0.7195 | 0.7302 | 0.6517 | 0.6378 | 0.7403 |\n"}
+,{"stream_name":"stdout","time":17468.929445879,"data":"| Philippines_eng | 0.75 | 0.6032 | 0.7791 | 0.6799 | 0.6293 | 0.6104 | 0.682 |\n"}
+,{"stream_name":"stdout","time":17468.929448134,"data":"| Russian_eng | 0.85 | 0.8488 | 0.7818 | 0.814 | 0.7361 | 0.6848 | 0.8091 |\n"}
+,{"stream_name":"stdout","time":17468.929450454,"data":"| Spanish_eng | 0.85 | 0.8463 | 0.8039 | 0.8246 | 0.7577 | 0.7118 | 0.8263 |\n"}
+,{"stream_name":"stdout","time":17468.9294527,"data":"| Vietnamese_eng | 0.85 | 0.8395 | 0.7693 | 0.8029 | 0.7289 | 0.7502 | 0.8099 |\n"}
+,{"stream_name":"stdout","time":17468.929454972,"data":"{\n"}
+,{"stream_name":"stdout","time":17468.929457091,"data":"  \"pairs\": 15,\n"}
+,{"stream_name":"stdout","time":17468.92945944,"data":"  \"mean_F1\": 0.8077,\n"}
+,{"stream_name":"stdout","time":17468.92946166,"data":"  \"sigma_F1\": 0.0624,\n"}
+,{"stream_name":"stdout","time":17468.929463842,"data":"  \"min_F1\": 0.6799,\n"}
+,{"stream_name":"stdout","time":17468.929466045,"data":"  \"min_pair\": \"Philippines_eng\",\n"}
+,{"stream_name":"stdout","time":17468.929468403,"data":"  \"max_F1\": 0.8961,\n"}
+,{"stream_name":"stdout","time":17468.929470558,"data":"  \"max_pair\": \"Korean_eng\",\n"}
+,{"stream_name":"stdout","time":17468.929472789,"data":"  \"mean_F1_at_0.5\": 0.7457,\n"}
+,{"stream_name":"stdout","time":17468.929474979,"data":"  \"mean_dur_acc\": 0.7039,\n"}
+,{"stream_name":"stdout","time":17468.929477164,"data":"  \"mean_F1_macro_by_type\": 0.81,\n"}
+,{"stream_name":"stdout","time":17468.929479386,"data":"  \"mean_F1_inter\": 0.8557,\n"}
+,{"stream_name":"stdout","time":17468.92948156,"data":"  \"mean_F1_intra\": 0.7139,\n"}
+,{"stream_name":"stdout","time":17468.929483716,"data":"  \"mean_F1_tag\": 0.8604\n"}
+,{"stream_name":"stdout","time":17468.929485905,"data":"}\n"}
+,{"stream_name":"stdout","time":17468.92948803,"data":"wrote /kaggle/working/runs/b_seed2/test_metrics_eval.csv\n"}
+,{"stream_name":"stdout","time":17470.847564004,"data":"\n"}
+,{"stream_name":"stdout","time":17470.847592537,"data":"===== all runs =====\n"}
+,{"stream_name":"stdout","time":17470.847597176,"data":"b_seed1                      steps   5975   134.4 min  mean F1 0.8070  sigma 0.0633  dur acc 0.7043\n"}
+,{"stream_name":"stdout","time":17470.847600884,"data":"b_seed2                      steps   5973   134.8 min  mean F1 0.8077  sigma 0.0624  dur acc 0.7039\n"}
+,{"stream_name":"stdout","time":17470.849486748,"data":"done in 291 min\n"}
+,{"stream_name":"stderr","time":17473.629806099,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":17473.629859244,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":17473.948065758,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":17473.948117441,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":17474.99311098,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":17476.155775033,"data":"[NbConvertApp] Writing 301334 bytes to __results__.html\n"}
+]

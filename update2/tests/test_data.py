@@ -37,3 +37,15 @@ def test_duration_weight_rejects_unknown_modes():
     for bad in ("2", "balance", "uniform"):
         with pytest.raises(ValueError):
             data.duration_class_weight(convs, bad)
+
+
+def test_strip_edge_punct_keeps_positions_and_combining_marks():
+    from data import strip_edge_punct
+
+    assert strip_edge_punct("Yemen.") == "Yemen"
+    assert strip_edge_punct("¿verdad?") == "verdad"
+    assert strip_edge_punct("U.S.") == "U.S"
+    assert strip_edge_punct("don't") == "don't"
+    assert strip_edge_punct("好，") == "好"
+    assert strip_edge_punct("है।") == "है"  # the vowel sign stays, the danda goes
+    assert strip_edge_punct("...") == "..."  # punctuation only: kept so that the word keeps its position
